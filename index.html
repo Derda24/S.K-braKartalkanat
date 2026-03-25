@@ -93,6 +93,71 @@
       color: var(--color-accent);
     }
 
+    .nav-mobile {
+      display: none;
+      position: relative;
+    }
+
+    .nav-mobile summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-text-soft);
+      padding: 0.35rem 0.5rem;
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      background: rgba(250, 250, 248, 0.95);
+    }
+
+    .nav-mobile summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .nav-mobile[open] summary {
+      color: var(--color-accent);
+      border-color: rgba(45, 90, 74, 0.35);
+    }
+
+    .nav-mobile-panel {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 0.5rem);
+      min-width: 200px;
+      padding: 0.75rem 0;
+      background: rgba(250, 250, 248, 0.98);
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+      z-index: 200;
+    }
+
+    .nav-mobile-panel ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-mobile-panel a {
+      display: block;
+      padding: 0.65rem 1.25rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-text-soft);
+      text-decoration: none;
+    }
+
+    .nav-mobile-panel a:hover,
+    .nav-mobile-panel a:focus-visible {
+      color: var(--color-accent);
+      background: rgba(45, 90, 74, 0.06);
+      outline: none;
+    }
+
     /* Section nav strip – Dr. Sturm style */
     .section-nav {
       position: sticky;
@@ -135,15 +200,15 @@
       user-select: none;
     }
 
-    /* Hero */
+    /* Hero – editorial layout (reference: clean headline block + separate media strip) */
     .hero {
-      min-height: 100vh;
+      min-height: auto;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;
       align-items: center;
       text-align: center;
-      padding: 8rem 2rem 4rem;
+      padding: 7.5rem 2rem 3.75rem;
       position: relative;
       overflow: hidden;
     }
@@ -207,9 +272,35 @@
       50% { transform: translate(-50%, -50%) scale(1.1); }
     }
 
-    .hero-content {
+    .hero-stage {
       position: relative;
       z-index: 1;
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      width: 100%;
+      padding: 0 1rem;
+    }
+
+    .hero-kicker {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--color-text-soft);
+      margin-bottom: 1.35rem;
+      opacity: 0;
+      animation: hero-title-in 0.85s ease-out 0.15s forwards;
     }
 
     .hero h1 {
@@ -294,6 +385,58 @@
       height: 1.25rem;
     }
 
+    /* Video strip – Dr. Sturm–style: separate row, no overlap with headline */
+    .hero-video-strip {
+      width: 100%;
+      max-width: 920px;
+      margin-top: 3rem;
+      padding-top: 2.75rem;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 2rem 3rem;
+      opacity: 0;
+      animation: hero-title-in 1s ease-out 1s forwards;
+    }
+
+    .hero-video-card {
+      flex: 0 1 auto;
+      width: clamp(124px, 18vw, 176px);
+      max-width: 100%;
+      text-align: center;
+    }
+
+    .hero-video-frame {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid rgba(26, 26, 26, 0.08);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+      background: #1a1a1a;
+    }
+
+    .hero-video-frame video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-video-caption {
+      margin-top: 0.65rem;
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-text-soft);
+      line-height: 1.35;
+      max-width: 12rem;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
     /* Section common */
     section {
       max-width: 900px;
@@ -366,6 +509,95 @@
     .about-meta dd {
       margin: 0.15rem 0 0.75rem;
       color: var(--color-text);
+    }
+
+    /* Portrait editorial strip */
+    .portrait-editorial {
+      border-top: 1px solid var(--color-border);
+      padding: 5rem 2rem;
+      background: linear-gradient(180deg, #fff 0%, #fafaf8 100%);
+    }
+
+    .portrait-editorial-intro {
+      max-width: 64ch;
+      color: var(--color-text-soft);
+      font-size: 1rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .portrait-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .portrait-card {
+      border: 1px solid var(--color-border);
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.06);
+    }
+
+    .portrait-card.main {
+      grid-column: span 7;
+    }
+
+    .portrait-card.side {
+      grid-column: span 5;
+    }
+
+    .portrait-media {
+      min-height: 300px;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .portrait-card.main .portrait-media {
+      min-height: 420px;
+    }
+
+    .portrait-media.kubra-1 {
+      background-image:
+        linear-gradient(135deg, rgba(38, 58, 49, 0.24), rgba(255, 255, 255, 0.08)),
+        url('images/kubra-1.jpg');
+      background-size: contain;
+      background-color: #efefee;
+      background-position: center top;
+    }
+
+    .portrait-media.kubra-2 {
+      background-image:
+        linear-gradient(135deg, rgba(38, 58, 49, 0.18), rgba(255, 255, 255, 0.04)),
+        url('images/kubra-2.jpg');
+      background-position: center 28%;
+    }
+
+    .portrait-media.kubra-3 {
+      background-image:
+        linear-gradient(135deg, rgba(38, 58, 49, 0.18), rgba(255, 255, 255, 0.06)),
+        url('images/kubra-3.jpg');
+      background-position: center 42%;
+    }
+
+    .portrait-meta {
+      padding: 1rem 1.2rem 1.1rem;
+    }
+
+    .portrait-meta p {
+      font-size: 0.7rem;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      color: var(--color-text-soft);
+    }
+
+    /* Highlight: deprem karesi gibi kritik içerik vurgusu */
+    .portrait-card.highlight .portrait-meta p {
+      color: var(--color-accent);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
     }
 
     /* Philosophy / quote block */
@@ -723,6 +955,10 @@
         display: none;
       }
 
+      .nav-mobile {
+        display: block;
+      }
+
       .section-nav {
         top: 0;
         padding: 0.75rem 1rem;
@@ -735,7 +971,69 @@
       }
 
       .hero {
-        padding: 6rem 1.5rem 3rem;
+        padding: 5.5rem 1.25rem 2.5rem;
+      }
+
+      .hero-stage {
+        min-height: auto;
+      }
+
+      .hero-content {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .hero-video-strip {
+        margin-top: 2.25rem;
+        padding-top: 2rem;
+        gap: 1.5rem 1rem;
+      }
+
+      .hero-video-card {
+        width: clamp(108px, 29vw, 150px);
+      }
+
+      .hero-video-caption {
+        font-size: 0.55rem;
+        letter-spacing: 0.1em;
+        max-width: 9.5rem;
+      }
+
+      .hero-badge {
+        font-size: 0.72rem;
+        white-space: normal;
+        text-align: center;
+        max-width: 100%;
+      }
+
+      .hero-badges {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.65rem;
+      }
+
+      .hero-cta {
+        width: 100%;
+        max-width: 320px;
+        justify-content: center;
+      }
+
+      .portrait-editorial {
+        padding: 3.5rem 1.5rem;
+      }
+
+      .portrait-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait-card.main,
+      .portrait-card.side {
+        grid-column: span 1;
+      }
+
+      .portrait-media,
+      .portrait-card.main .portrait-media {
+        min-height: 300px;
       }
 
       section {
@@ -798,14 +1096,27 @@
   <header id="header">
     <div class="header-inner">
       <a href="#" class="logo">S. Kübra Kartalkanat</a>
-      <nav>
+      <nav aria-label="Ana menü">
         <ul class="nav-links">
           <li><a href="#hakkimda">Hakkımda</a></li>
+          <li><a href="#galeri">Galeri</a></li>
           <li><a href="#yaklasim">Yaklaşım</a></li>
           <li><a href="#uzmanlik">Hizmetler</a></li>
           <li><a href="#iletisim">İletişim</a></li>
         </ul>
       </nav>
+      <details class="nav-mobile">
+        <summary>Menü</summary>
+        <div class="nav-mobile-panel">
+          <ul>
+            <li><a href="#hakkimda">Hakkımda</a></li>
+            <li><a href="#galeri">Galeri</a></li>
+            <li><a href="#yaklasim">Yaklaşım</a></li>
+            <li><a href="#uzmanlik">Hizmetler</a></li>
+            <li><a href="#iletisim">İletişim</a></li>
+          </ul>
+        </div>
+      </details>
     </div>
   </header>
 
@@ -816,24 +1127,55 @@
         <span class="hero-orb"></span>
         <span class="hero-orb"></span>
       </div>
-      <div class="hero-content">
-        <h1>Klinik Psikolog S. Kübra Kartalkanat</h1>
-        <p class="hero-tagline">Yetişkin ve ergenlerle bireysel terapi · Psikodinamik ve bütüncül yaklaşım · Arsuz, Hatay</p>
-        <div class="hero-badges">
-          <span class="hero-badge">7+ yıl deneyim</span>
-          <span class="hero-badge">ODTÜ &amp; Bergamo Üniversitesi</span>
-          <span class="hero-badge">Deprem bölgesinde saha çalışması</span>
+      <div class="hero-stage">
+        <div class="hero-content">
+          <p class="hero-kicker">Klinik psikoloji</p>
+          <h1>Klinik Psikolog S. Kübra Kartalkanat</h1>
+          <p class="hero-tagline">Yetişkin ve ergenlerle bireysel terapi · Psikodinamik ve bütüncül yaklaşım · Arsuz, Hatay</p>
+          <div class="hero-badges">
+            <span class="hero-badge">7+ yıl deneyim</span>
+            <span class="hero-badge">ODTÜ &amp; Bergamo Üniversitesi</span>
+            <span class="hero-badge">Deprem bölgesinde saha çalışması</span>
+          </div>
+          <a href="https://wa.me/905433773036" class="hero-cta" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ile iletişim">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp ile iletişime geçin
+          </a>
         </div>
-        <a href="https://wa.me/905433773036" class="hero-cta" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ile iletişim">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          WhatsApp ile iletişime geçin
-        </a>
+        <div class="hero-video-strip" role="group" aria-label="Klinik psikoloji videoları">
+          <article class="hero-video-card">
+            <div class="hero-video-frame">
+              <video autoplay muted loop playsinline preload="metadata">
+                <source src="videos/hero-1.mp4" type="video/mp4">
+              </video>
+            </div>
+            <p class="hero-video-caption">Danışan görüşmesi</p>
+          </article>
+          <article class="hero-video-card">
+            <div class="hero-video-frame">
+              <video autoplay muted loop playsinline preload="metadata">
+                <source src="videos/hero-2.mp4" type="video/mp4">
+              </video>
+            </div>
+            <p class="hero-video-caption">Terapi odasında destek</p>
+          </article>
+          <article class="hero-video-card">
+            <div class="hero-video-frame">
+              <video autoplay muted loop playsinline preload="metadata">
+                <source src="videos/hero-3.mp4" type="video/mp4">
+              </video>
+            </div>
+            <p class="hero-video-caption">Terapi odasında danışmanlık</p>
+          </article>
+        </div>
       </div>
     </section>
 
     <nav class="section-nav" aria-label="Sayfa bölümleri">
       <div class="section-nav-inner">
         <a href="#hakkimda">Hakkımda</a>
+        <span class="sep">—</span>
+        <a href="#galeri">Galeri</a>
         <span class="sep">—</span>
         <a href="#yaklasim">Yaklaşım</a>
         <span class="sep">—</span>
@@ -866,6 +1208,25 @@
             <dd>Psikodinamik ve duygu odaklı bireysel terapi</dd>
           </dl>
         </aside>
+      </div>
+    </section>
+
+    <section id="galeri" class="portrait-editorial">
+      <p class="section-label">Portreler</p>
+      <h2 class="section-title">S. Kübra Kartalkanat</h2>
+      <p class="portrait-editorial-intro">
+        Danışanların güvenle karşılandığı bir terapi yaklaşımını, sade ve güçlü bir görsel dil ile yansıtıyoruz.
+        Bu bölümde yer alan 2 fotoğraf, S. Kübra Kartalkanat’ın klinik duruşunu öne çıkarmak için kurumsal sunumlarda kullanılmak üzere seçilmiştir.
+      </p>
+      <div class="portrait-grid">
+        <article class="portrait-card main">
+          <div class="portrait-media kubra-2" role="img" aria-label="Klinik Psikolog S. Kübra Kartalkanat portre fotoğrafı 2"></div>
+          <div class="portrait-meta"><p>S. Kübra Kartalkanat ile bireysel terapi</p></div>
+        </article>
+        <article class="portrait-card side highlight">
+          <div class="portrait-media kubra-3" role="img" aria-label="Klinik Psikolog S. Kübra Kartalkanat portre fotoğrafı 3"></div>
+          <div class="portrait-meta"><p>Deprem bölgesinde saha çalışması</p></div>
+        </article>
       </div>
     </section>
 
@@ -983,6 +1344,7 @@
         <h4>Bilgi</h4>
         <ul>
           <li><a href="#hakkimda">Hakkımda</a></li>
+          <li><a href="#galeri">Galeri</a></li>
           <li><a href="#uzmanlik">Hizmetler</a></li>
           <li><a href="#iletisim">Randevu</a></li>
         </ul>
@@ -1012,6 +1374,7 @@
         var links = sectionNav.querySelectorAll('a');
         var sections = [
           document.getElementById('hakkimda'),
+          document.getElementById('galeri'),
           document.getElementById('yaklasim'),
           document.getElementById('uzmanlik'),
           document.getElementById('iletisim')
@@ -1028,6 +1391,15 @@
         }
         window.addEventListener('scroll', updateActive, { passive: true });
         updateActive();
+      }
+
+      var mobileNav = document.querySelector('.nav-mobile');
+      if (mobileNav) {
+        mobileNav.querySelectorAll('.nav-mobile-panel a').forEach(function(link) {
+          link.addEventListener('click', function() {
+            mobileNav.removeAttribute('open');
+          });
+        });
       }
     })();
   </script>
