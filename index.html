@@ -29,6 +29,7 @@
 
     html {
       scroll-behavior: smooth;
+      background-color: var(--color-bg);
     }
 
     body {
@@ -196,10 +197,11 @@
       position: sticky;
       top: 4.5rem;
       z-index: 50;
+      width: 100%;
+      box-sizing: border-box;
       background: var(--color-bg);
       border-bottom: 1px solid var(--color-border);
       padding: 0.9rem 2rem;
-      margin: 0 -2rem 0 -2rem;
     }
 
     .section-nav-inner {
@@ -307,13 +309,17 @@
       text-align: center;
       padding: 7.5rem 2rem 3.75rem;
       position: relative;
-      overflow: hidden;
+      overflow: visible;
+      background-image:
+        radial-gradient(ellipse 130% 90% at 50% -15%, rgba(45, 90, 74, 0.07), transparent 58%),
+        linear-gradient(180deg, #e5dfd4 0%, var(--color-bg) 40%, #ebe4d8 100%);
+      background-size: 100% 100%;
     }
 
     /* Clinic-themed background animation: soft floating orbs (visible but subtle) */
     .hero-bg {
       position: absolute;
-      inset: -20%;
+      inset: 0;
       pointer-events: none;
       z-index: 0;
       overflow: visible;
@@ -322,37 +328,37 @@
     .hero-orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(60px);
-      opacity: 0.55;
+      filter: blur(72px);
+      opacity: 0.5;
       will-change: transform;
       animation: float-orb 18s ease-in-out infinite;
     }
 
     .hero-orb:nth-child(1) {
-      width: min(70vw, 420px);
-      height: min(70vw, 420px);
-      background: rgba(45, 90, 74, 0.28);
-      top: 5%;
-      left: -15%;
+      width: min(92vw, 720px);
+      height: min(92vw, 720px);
+      background: rgba(45, 90, 74, 0.22);
+      top: -8%;
+      left: -18%;
       animation-delay: 0s;
       animation-duration: 22s;
     }
 
     .hero-orb:nth-child(2) {
-      width: min(55vw, 360px);
-      height: min(55vw, 360px);
-      background: rgba(140, 125, 110, 0.22);
-      bottom: 10%;
-      right: -10%;
+      width: min(75vw, 560px);
+      height: min(75vw, 560px);
+      background: rgba(140, 125, 110, 0.18);
+      bottom: -5%;
+      right: -15%;
       animation-delay: -7s;
       animation-duration: 20s;
     }
 
     .hero-orb:nth-child(3) {
-      width: min(45vw, 280px);
-      height: min(45vw, 280px);
-      background: rgba(45, 90, 74, 0.18);
-      top: 50%;
+      width: min(60vw, 480px);
+      height: min(60vw, 480px);
+      background: rgba(45, 90, 74, 0.14);
+      top: 45%;
       left: 50%;
       transform: translate(-50%, -50%);
       animation: float-orb-center 25s ease-in-out -14s infinite;
@@ -372,7 +378,7 @@
     .hero-stage {
       position: relative;
       z-index: 1;
-      width: min(1100px, 100%);
+      width: min(1240px, 100%);
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -384,7 +390,7 @@
     .hero-content {
       position: relative;
       z-index: 2;
-      max-width: 720px;
+      max-width: 820px;
       width: 100%;
       padding: 0 1rem;
     }
@@ -426,7 +432,7 @@
       font-size: 1rem;
       font-weight: 400;
       color: var(--color-text-soft);
-      max-width: 36ch;
+      max-width: 46ch;
       margin: 0 auto 1.75rem;
       opacity: 0;
       animation: hero-title-in 0.9s ease-out 0.7s forwards;
@@ -485,7 +491,7 @@
     /* Video strip – Dr. Sturm–style: separate row, no overlap with headline */
     .hero-video-strip {
       width: 100%;
-      max-width: 920px;
+      max-width: 1040px;
       margin-top: 3rem;
       padding-top: 2.75rem;
       border-top: 1px solid var(--color-border);
