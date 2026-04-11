@@ -1,9 +1,7 @@
-Hero alanındaki üç dairesel videonun MP4 dosyaları bu klasördedir (sıra ile eşleşir):
-  videos(1).mp4  →  “Danışan görüşmesi”
-  videos(2).mp4  →  “Terapi odasında destek”
-  videos(3).mp4  →  “Terapi odasında danışmanlık”
-
-Dosya adları küçük harfle “videos” kullanın (Linux sunucuda büyük/küçük harf duyarlıdır).
+Hero alanındaki üç dairesel videonun MP4 dosyaları bu klasördedir (sıra ile):
+  hero-1.mp4  →  “Danışan görüşmesi”
+  hero-2.mp4  →  “Terapi odasında destek”
+  hero-3.mp4  →  “Terapi odasında danışmanlık”
 
 --- Seçilen Pexels klipleri (referans) ---
 
@@ -27,7 +25,7 @@ A) Otomatik: .env içine PEXELS_API_KEY ekleyip proje kökünde:
      npm run fetch-hero-videos
 
 B) Manuel: Pexels’ten indirdiğiniz üç dosyayı bu klasöre şu adlarla kaydedin:
-     videos(1).mp4  videos(2).mp4  videos(3).mp4
+     hero-1.mp4  hero-2.mp4  hero-3.mp4
 
 Kendi çekimlerinizle değiştirmek için yine aynı üç dosya adını kullanın.
 Dikey (portre) klipler daire içinde object-fit: cover ile kırpılır; tercihen en az 720p.

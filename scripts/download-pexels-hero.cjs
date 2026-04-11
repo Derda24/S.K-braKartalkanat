@@ -17,9 +17,9 @@ if (!key) {
 }
 
 const jobs = [
-  { id: 5330646, file: 'videos(1).mp4', label: 'Danışan görüşmesi' },
-  { id: 10373920, file: 'videos(2).mp4', label: 'Terapi odasında destek' },
-  { id: 8061093, file: 'videos(3).mp4', label: 'Terapi odasında danışmanlık' }
+  { id: 5330646, file: 'hero-1.mp4', label: 'Danışan görüşmesi' },
+  { id: 10373920, file: 'hero-2.mp4', label: 'Terapi odasında destek' },
+  { id: 8061093, file: 'hero-3.mp4', label: 'Terapi odasında danışmanlık' }
 ];
 
 function pickFile(videoFiles) {
@@ -52,7 +52,7 @@ async function main() {
     fs.writeFileSync(path.join(outDir, job.file), buf);
     console.log((buf.length / 1e6).toFixed(2) + ' MB');
   }
-  console.log('Tamam: videos/videos(1).mp4, videos(2).mp4, videos(3).mp4');
+  console.log('Tamam: videos/hero-1.mp4, hero-2.mp4, hero-3.mp4');
 }
 
 main().catch((e) => {
