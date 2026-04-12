@@ -634,6 +634,37 @@
       color: var(--color-text);
     }
 
+    /* Özel sağlık meslek hizmet birimi — yasal çerçeve */
+    .osmb-notice {
+      border-top: 1px solid var(--color-border);
+      padding: 2.5rem 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, rgba(45, 90, 74, 0.06) 0%, transparent 85%);
+    }
+
+    .osmb-notice-inner {
+      border-left: 3px solid var(--color-accent);
+      padding-left: 1.5rem;
+      max-width: 68ch;
+    }
+
+    .osmb-notice h3 {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 500;
+      margin: 0 0 1rem;
+      color: var(--color-text);
+      line-height: 1.35;
+    }
+
+    .osmb-notice p {
+      font-size: 0.98rem;
+      color: var(--color-text-soft);
+      line-height: 1.65;
+      margin: 0;
+    }
+
     /* Portrait editorial strip */
     .portrait-editorial {
       border-top: 1px solid var(--color-border);
@@ -1332,6 +1363,14 @@
         margin-top: 2rem;
       }
 
+      .osmb-notice {
+        padding: 2rem 1.5rem;
+      }
+
+      .osmb-notice-inner {
+        padding-left: 1.15rem;
+      }
+
       .philosophy,
       .where-to-start {
         padding: 3.5rem 1.5rem;
@@ -1501,6 +1540,13 @@
         </aside>
       </div>
     </section>
+
+    <aside class="osmb-notice" aria-labelledby="osmb-notice-heading">
+      <div class="osmb-notice-inner">
+        <h3 id="osmb-notice-heading">Özel sağlık meslek hizmet birimi ve yasal çerçeve</h3>
+        <p>En son çıkan yönetmeliğe göre, terapi yapabilme yetkisi yasalarca sınırlandırılmıştır ve sadece yeterli mesleki yetkinlikte olan klinik psikologlar yasal olarak terapi yapabilirler. Terapi hizmeti sadece özel sağlık meslek hizmet birimlerinde gerçekleştirilebilir. S. Kübra Kartalkanat’ın görev aldığı özel sağlık meslek hizmet birimi, Hatay’ın pek çok ilçesinde bir ilk olan Sağlık Bakanlığı’na bağlı bir kurumdur. Sağlık Bakanlığı’na bağlı olması bu merkezi denetlenebilir ve en önemlisi güvenilir kılar. Bu merkezde çalışan uzmanların yetkinlikleri bakanlık tarafından onaylanmış olup; merkezin fiziki şartları bakanlık şartlarına göre düzenlenmiştir, engelli kullanımına ve danışan ihtiyacına uygundur.</p>
+      </div>
+    </aside>
 
     <div class="galeri-note">
       <p>Üstteki tam ekran görseller, bireysel terapi ve deprem bölgesindeki saha çalışmasına ilişkin seçilmiş kurumsal fotoğraflardır.</p>
