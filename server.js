@@ -14,15 +14,11 @@ try {
 
 const booking = require('./api/booking');
 const chat = require('./api/chat');
-const content = require('./api/content');
 const products = require('./api/products');
-const uploadMedia = require('./api/upload-media');
 
 const HANDLERS = {
   '/api/booking': booking,
   '/api/chat': chat,
-  '/api/content': content,
-  '/api/upload-media': uploadMedia,
   '/api/products': products,
 };
 
@@ -34,11 +30,9 @@ const MIMES = {
   '.ico': 'image/x-icon',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg',
-  '.webp': 'image/webp',
-  '.svg': 'image/svg+xml',
   '.mp4': 'video/mp4',
   '.webm': 'video/webm',
+  '.svg': 'image/svg+xml',
   '.woff2': 'font/woff2',
 };
 
@@ -71,5 +65,5 @@ const server = http.createServer((req, res) => {
 const port = process.env.PORT || 3000;
 server.listen(port, () => {
   console.log(`Server at http://localhost:${port}`);
-  console.log('  /api/booking, /api/chat, /api/content, /api/upload-media, /api/products');
+  console.log('  /api/booking, /api/chat, /api/products');
 });
