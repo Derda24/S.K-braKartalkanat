@@ -122,6 +122,12 @@
         return fetch('/api/content').then(function (r) { return r.json(); });
       }
 
+      function parseErrorResponse(res, fallback) {
+        return res.json()
+          .then(function (data) { return (data && data.error) || fallback; })
+          .catch(function () { return fallback; });
+      }
+
       function fileToDataUrl(file) {
         return new Promise(function (resolve, reject) {
           var reader = new FileReader();
@@ -154,7 +160,11 @@
             });
           })
           .then(function (res) {
-            if (!res.ok) throw new Error('upload_failed');
+            if (!res.ok) {
+              return parseErrorResponse(res, 'upload_failed').then(function (code) {
+                throw new Error(code);
+              });
+            }
             return res.json();
           })
           .then(function (result) {
@@ -169,8 +179,8 @@
             render();
             document.getElementById('uploadMsg').textContent = 'Dosya yüklendi: ' + result.path;
           })
-          .catch(function () {
-            document.getElementById('uploadMsg').textContent = 'Yükleme başarısız. Dosya tipi/boyutu veya giriş bilgilerini kontrol edin.';
+          .catch(function (err) {
+            document.getElementById('uploadMsg').textContent = 'Yükleme başarısız: ' + (err.message || 'upload_failed');
           });
       }
 
@@ -292,14 +302,18 @@
           body: JSON.stringify(content)
         })
           .then(function (r) {
-            if (!r.ok) throw new Error('save_failed');
+            if (!r.ok) {
+              return parseErrorResponse(r, 'save_failed').then(function (code) {
+                throw new Error(code);
+              });
+            }
             return r.json();
           })
           .then(function () {
             document.getElementById('saveMsg').textContent = 'Kaydedildi.';
           })
-          .catch(function () {
-            document.getElementById('saveMsg').textContent = 'Kaydetme başarısız. Kullanıcı adı/şifreyi kontrol edin.';
+          .catch(function (err) {
+            document.getElementById('saveMsg').textContent = 'Kaydetme başarısız: ' + (err.message || 'save_failed');
           });
       });
     })();

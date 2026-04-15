@@ -9,6 +9,8 @@ All API keys and secrets belong here, in **environment variables**. The frontend
 | `GET/POST /api/booking` | Booking / appointments | `BOOKING_API_KEY`, `BOOKING_SERVICE_URL` |
 | `POST /api/chat` | AI assistant | `OPENAI_API_KEY` or `AI_PROVIDER_API_KEY` |
 | `GET /api/products` | Product showcase / CMS | `PRODUCTS_API_URL`, `CMS_API_KEY` |
+| `GET/POST/PUT /api/content` | Admin-managed editable site content | `BLOB_READ_WRITE_TOKEN` (recommended on Vercel) |
+| `POST /api/upload-media` | Admin media upload (photo/video) | `BLOB_READ_WRITE_TOKEN` (recommended on Vercel) |
 
 Until you set the env vars, each endpoint returns `501` with a message that it’s not configured. When you add keys (in `.env` locally or in your host’s dashboard), implement the real logic inside the corresponding `api/*.js` file.
 
@@ -17,6 +19,7 @@ Until you set the env vars, each endpoint returns `501` with a message that it�
 - Copy `.env.example` to `.env` and set values. **Never commit `.env`.**
 - In production (Vercel, Netlify, etc.), set the same variables in the project’s environment.
 - Frontend code should only call `/api/booking`, `/api/chat`, `/api/products` — no keys in HTML or browser JS.
+- For production admin edits/uploads, configure Vercel Blob and set `BLOB_READ_WRITE_TOKEN`.
 
 ## Local development
 

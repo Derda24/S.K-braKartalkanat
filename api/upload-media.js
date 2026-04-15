@@ -1,9 +1,16 @@
 const fs = require('fs');
 const path = require('path');
+let blobSdk = null;
+try {
+  blobSdk = require('@vercel/blob');
+} catch (_) {
+  blobSdk = null;
+}
 
 const ADMIN_USER = 'kubra10';
 const ADMIN_PASS = 'Znil.2024';
 const ROOT_DIR = path.join(__dirname, '..');
+const USE_BLOB = Boolean(process.env.BLOB_READ_WRITE_TOKEN && blobSdk);
 
 const MIME_TO_EXT = {
   'image/jpeg': '.jpg',
@@ -63,7 +70,7 @@ module.exports = (req, res) => {
     }
   });
 
-  req.on('end', () => {
+  req.on('end', async () => {
     try {
       const payload = JSON.parse(body || '{}');
       const fileName = String(payload.fileName || '');
@@ -104,6 +111,18 @@ module.exports = (req, res) => {
       const finalExt = parsedName.ext && parsedName.ext === mappedExt ? mappedExt : mappedExt;
       const finalName = `${parsedName.base}-${Date.now()}${finalExt}`;
       const relDir = kind === 'video' ? 'uploads/videos' : 'uploads/photos';
+
+      if (USE_BLOB) {
+        const { put } = blobSdk;
+        const uploaded = await put(`${relDir}/${finalName}`, fileBuffer, {
+          access: 'public',
+          contentType: mimeType,
+          addRandomSuffix: false,
+          allowOverwrite: true,
+        });
+        return json(res, 200, { ok: true, path: uploaded.pathname || `${relDir}/${finalName}` });
+      }
+
       const absDir = path.join(ROOT_DIR, relDir);
       fs.mkdirSync(absDir, { recursive: true });
       const absPath = path.join(absDir, finalName);

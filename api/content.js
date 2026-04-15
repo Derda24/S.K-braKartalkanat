@@ -1,9 +1,17 @@
 const fs = require('fs');
 const path = require('path');
+let blobSdk = null;
+try {
+  blobSdk = require('@vercel/blob');
+} catch (_) {
+  blobSdk = null;
+}
 
 const DATA_PATH = path.join(__dirname, '..', 'data', 'content.json');
+const BLOB_CONTENT_PATH = 'content/content.json';
 const ADMIN_USER = 'kubra10';
 const ADMIN_PASS = 'Znil.2024';
+const USE_BLOB = Boolean(process.env.BLOB_READ_WRITE_TOKEN && blobSdk);
 
 function json(res, status, payload) {
   res.writeHead(status, {
@@ -24,12 +32,36 @@ function isAuthorized(req) {
   return user === ADMIN_USER && pass === ADMIN_PASS;
 }
 
-function readContent() {
+async function readContent() {
+  if (USE_BLOB) {
+    const { list } = blobSdk;
+    const listed = await list({ prefix: BLOB_CONTENT_PATH, limit: 100 });
+    const contentBlob = (listed.blobs || []).find((b) => b.pathname === BLOB_CONTENT_PATH);
+    if (contentBlob && contentBlob.url) {
+      const response = await fetch(contentBlob.url, { cache: 'no-store' });
+      if (!response.ok) {
+        throw new Error('blob_read_failed');
+      }
+      return await response.json();
+    }
+  }
+
   const raw = fs.readFileSync(DATA_PATH, 'utf8');
   return JSON.parse(raw);
 }
 
-function writeContent(data) {
+async function writeContent(data) {
+  if (USE_BLOB) {
+    const { put } = blobSdk;
+    await put(BLOB_CONTENT_PATH, JSON.stringify(data, null, 2), {
+      access: 'public',
+      contentType: 'application/json; charset=utf-8',
+      addRandomSuffix: false,
+      allowOverwrite: true,
+    });
+    return;
+  }
+
   fs.writeFileSync(DATA_PATH, JSON.stringify(data, null, 2), 'utf8');
 }
 
@@ -40,7 +72,7 @@ module.exports = async (req, res) => {
 
   if (req.method === 'GET') {
     try {
-      return json(res, 200, readContent());
+      return json(res, 200, await readContent());
     } catch (_) {
       return json(res, 500, { ok: false, error: 'content_read_failed' });
     }
@@ -66,16 +98,22 @@ module.exports = async (req, res) => {
       }
     });
 
-    req.on('end', () => {
+    req.on('end', async () => {
+      let parsed = null;
       try {
-        const parsed = JSON.parse(body || '{}');
+        parsed = JSON.parse(body || '{}');
         if (!parsed || typeof parsed !== 'object') {
           return json(res, 400, { ok: false, error: 'invalid_payload' });
         }
-        writeContent(parsed);
-        return json(res, 200, { ok: true });
       } catch (_) {
         return json(res, 400, { ok: false, error: 'invalid_json' });
+      }
+
+      try {
+        await writeContent(parsed);
+        return json(res, 200, { ok: true });
+      } catch (_) {
+        return json(res, 500, { ok: false, error: 'content_write_failed' });
       }
     });
     return;
