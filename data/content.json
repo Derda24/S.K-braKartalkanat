@@ -1,0 +1,73 @@
+{
+  "hero": {
+    "title": "Klinik Psikolog S. Kübra Kartalkanat",
+    "tagline": "Yetişkin ve ergenlerle bireysel terapi · Psikodinamik ve bütüncül yaklaşım · Arsuz, Hatay",
+    "badges": [
+      "7+ yıl deneyim",
+      "ODTÜ & Bergamo Üniversitesi",
+      "Deprem bölgesinde saha çalışması"
+    ]
+  },
+  "about": {
+    "paragraphs": [
+      "Lisans eğitimini Orta Doğu Teknik Üniversitesi Psikoloji bölümünde tamamladı. Bu süreçte psikoloji topluluğu başkanlığı yaparak pek çok etkinlik ve seminere katıldı, eğitimler aldı.",
+      "Mezun olduğu aynı sene İtalya'da bulunan Università degli Studi di Bergamo'da burslu olarak yüksek lisansa kabul aldı ve klinik psikoloji alanında yüksek lisansını onur derecesiyle tamamladı.",
+      "Deprem sonrası bölgede gönüllü ve uluslararası projelerde aktif saha çalışmaları yürüttü.",
+      "Şu anda Arsuz bölgesinde Sağlık Bakanlığına bağlı Özel Sağlık Meslek Hizmet Birimi'nde danışanlarını kabul etmektedir."
+    ]
+  },
+  "gallery": {
+    "photos": [
+      "1.jpg.jpeg",
+      "2.jpg.jpeg",
+      "3.jpg.jpeg",
+      "4.jpg.jpeg",
+      "5.jpg.jpeg",
+      "6.jpg.jpeg"
+    ],
+    "videos": [
+      "videos/videos(1).mp4",
+      "videos/videos(2).mp4",
+      "videos/videos(3).mp4"
+    ]
+  },
+  "services": {
+    "intro": "Yetişkin terapisi ve ergen terapisi alanlarında uzman. Sunulan başlıca hizmetler:",
+    "items": [
+      "Bireysel Psikoterapi",
+      "Yetişkin terapisi",
+      "Ergenlik sorunları",
+      "Bireysel Terapi",
+      "Kaygı Bozuklukları",
+      "Panik atak",
+      "Sınav Kaygısı",
+      "Yas ve Kayıp",
+      "Cinsel terapi",
+      "MMPI (Minnesota Çok Yönlü Kişilik Envanteri)",
+      "Psikodinamik Terapi",
+      "Duygu Odaklı Terapi",
+      "Bağlanma Problemleri",
+      "İlişki problemleri",
+      "Psikosomatik Sorunlar",
+      "Ebeveyn danışmanlığı"
+    ],
+    "meta": "Diller: Türkçe, İngilizce. KlinikOnline (online) görüşme imkânı mevcuttur."
+  },
+  "certificates": [
+    {
+      "title": "Psikodinamik Yönelimli Çocuk Ergen Psikoterapisi Eğitimi",
+      "provider": "Selçuk Tokaç"
+    },
+    {
+      "title": "Dinamik Yönelimli Cinsel Terapi Eğitimi",
+      "provider": "Doğan Şahin"
+    },
+    {
+      "title": "Dinamik Bütüncül Psikoterapi Eğitimi",
+      "provider": "Dinamik Terapi Enstitüsü"
+    }
+  ],
+  "contact": {
+    "addressHtml": "<strong>Adres</strong><br>Karaağaç Övündük, 200. Sk. no:14, 31285 Arsuz/Hatay"
+  }
+}
