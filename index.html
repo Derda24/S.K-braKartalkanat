@@ -294,6 +294,50 @@
       height: 1.25rem;
     }
 
+    /* Top photo slider */
+    .top-photo-slider {
+      margin-top: 5.6rem;
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+      background: #fff;
+      padding: 0.75rem 0;
+    }
+
+    .top-photo-slider-track {
+      display: flex;
+      gap: 0.75rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 0 1rem;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .top-photo-slider-track::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .top-photo-slider-track::-webkit-scrollbar-thumb {
+      background: #d8d5cf;
+      border-radius: 999px;
+    }
+
+    .top-photo-slide {
+      flex: 0 0 min(90vw, 740px);
+      scroll-snap-align: center;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f3f2ef;
+    }
+
+    .top-photo-slide img {
+      width: 100%;
+      height: clamp(230px, 36vw, 420px);
+      display: block;
+      object-fit: contain;
+      background: #f3f2ef;
+    }
+
     /* Section common */
     section {
       max-width: 900px;
@@ -813,6 +857,32 @@
       color: var(--color-text-soft);
     }
 
+    .admin-entry {
+      grid-column: 1 / -1;
+      text-align: center;
+      margin-top: 0.4rem;
+    }
+
+    .admin-entry a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 1rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--color-border);
+      border-radius: 999px;
+      color: var(--color-text-soft);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .admin-entry a:hover {
+      color: var(--color-accent);
+      border-color: var(--color-accent);
+    }
+
     /* Responsive */
     @media (max-width: 768px) {
       .nav-links {
@@ -832,6 +902,23 @@
 
       .hero {
         padding: 6rem 1.5rem 3rem;
+      }
+
+      .top-photo-slider {
+        margin-top: 4.6rem;
+      }
+
+      .top-photo-slider-track {
+        padding: 0 0.75rem;
+      }
+
+      .top-photo-slide {
+        flex-basis: 92vw;
+      }
+
+      .top-photo-slide img {
+        height: auto;
+        max-height: 52vh;
       }
 
       section {
@@ -925,6 +1012,10 @@
   </header>
 
   <main>
+    <section class="top-photo-slider" aria-label="Fotoğraf galerisi">
+      <div id="topPhotoSliderTrack" class="top-photo-slider-track"></div>
+    </section>
+
     <section class="hero">
       <div class="hero-bg" aria-hidden="true">
         <span class="hero-orb"></span>
@@ -1099,9 +1190,8 @@
 
     <section id="galeri" class="media-gallery">
       <p class="section-label">Galeri</p>
-      <h2 class="section-title">Fotoğraf ve videolar</h2>
-      <p class="services-intro">Merkezden fotoğraflar ve bilgilendirici videolar.</p>
-      <div id="photoGrid" class="gallery-grid"></div>
+      <h2 class="section-title">Videolar</h2>
+      <p class="services-intro">Bilgilendirici videolar.</p>
       <div id="videoGrid" class="gallery-grid"></div>
     </section>
 
@@ -1177,6 +1267,9 @@
       <div class="footer-bottom">
         <p>© Klinik Psikolog S. Kübra Kartalkanat · Arsuz, Hatay</p>
       </div>
+      <div class="admin-entry">
+        <a href="/admin.html" aria-label="Klinik Psikolog giriş paneli">Klinik Psikolog Girişi</a>
+      </div>
     </div>
   </footer>
 
@@ -1244,11 +1337,11 @@
             .join('');
         }
 
-        var photoGrid = document.getElementById('photoGrid');
-        if (photoGrid && data.gallery && Array.isArray(data.gallery.photos)) {
-          photoGrid.innerHTML = data.gallery.photos.map(function(src) {
+        var topPhotoSliderTrack = document.getElementById('topPhotoSliderTrack');
+        if (topPhotoSliderTrack && data.gallery && Array.isArray(data.gallery.photos)) {
+          topPhotoSliderTrack.innerHTML = data.gallery.photos.map(function(src) {
             var safeSrc = encodeURI(src);
-            return '<article class="gallery-card"><img loading="lazy" src="' + safeSrc + '" alt="Klinik fotoğrafı"></article>';
+            return '<article class="top-photo-slide"><img loading="lazy" src="' + safeSrc + '" alt="Klinik fotoğrafı"></article>';
           }).join('');
         }
 
