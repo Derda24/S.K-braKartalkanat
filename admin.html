@@ -122,6 +122,19 @@
         return fetch('/api/content').then(function (r) { return r.json(); });
       }
 
+      function fetchUploadedMedia(kind) {
+        return fetch('/api/upload-media?kind=' + kind, {
+          headers: { 'Authorization': auth }
+        })
+          .then(function (res) {
+            if (!res.ok) return [];
+            return res.json().then(function (data) {
+              return Array.isArray(data.items) ? data.items : [];
+            });
+          })
+          .catch(function () { return []; });
+      }
+
       function parseErrorResponse(res, fallback) {
         return res.json()
           .then(function (data) { return (data && data.error) || fallback; })
@@ -195,6 +208,17 @@
         });
       }
 
+      function mergeUniquePaths(baseItems, extraItems) {
+        var seen = Object.create(null);
+        var merged = [];
+        baseItems.concat(extraItems).forEach(function (item) {
+          if (!item || seen[item]) return;
+          seen[item] = true;
+          merged.push(item);
+        });
+        return merged;
+      }
+
       function render() {
         if (!content) return;
         content.hero = content.hero || {};
@@ -217,12 +241,48 @@
         document.getElementById('contactAddressHtml').value = (content.contact && content.contact.addressHtml) || '';
 
         renderList(document.getElementById('photoList'), content.gallery.photos, function (i) {
-          content.gallery.photos.splice(i, 1);
-          render();
+          var item = content.gallery.photos[i];
+          var shouldDeleteFromStorage = typeof item === 'string' && item.indexOf('uploads/photos/') === 0;
+          if (!shouldDeleteFromStorage) {
+            content.gallery.photos.splice(i, 1);
+            render();
+            return;
+          }
+          fetch('/api/upload-media?kind=photo', {
+            method: 'DELETE',
+            headers: { 'Content-Type': 'application/json', 'Authorization': auth },
+            body: JSON.stringify({ path: item })
+          })
+            .then(function (res) {
+              if (!res.ok) throw new Error('delete_failed');
+              content.gallery.photos.splice(i, 1);
+              render();
+            })
+            .catch(function () {
+              document.getElementById('uploadMsg').textContent = 'Silme başarısız.';
+            });
         });
         renderList(document.getElementById('videoList'), content.gallery.videos, function (i) {
-          content.gallery.videos.splice(i, 1);
-          render();
+          var item = content.gallery.videos[i];
+          var shouldDeleteFromStorage = typeof item === 'string' && item.indexOf('uploads/videos/') === 0;
+          if (!shouldDeleteFromStorage) {
+            content.gallery.videos.splice(i, 1);
+            render();
+            return;
+          }
+          fetch('/api/upload-media?kind=video', {
+            method: 'DELETE',
+            headers: { 'Content-Type': 'application/json', 'Authorization': auth },
+            body: JSON.stringify({ path: item })
+          })
+            .then(function (res) {
+              if (!res.ok) throw new Error('delete_failed');
+              content.gallery.videos.splice(i, 1);
+              render();
+            })
+            .catch(function () {
+              document.getElementById('uploadMsg').textContent = 'Silme başarısız.';
+            });
         });
       }
 
@@ -233,10 +293,20 @@
         fetch('/api/content', { method: 'POST', headers: { 'Authorization': auth } })
           .then(function (authRes) {
             if (!authRes.ok) throw new Error('unauthorized');
-            return fetchContent();
+            return Promise.all([
+              fetchContent(),
+              fetchUploadedMedia('photo'),
+              fetchUploadedMedia('video')
+            ]);
           })
-          .then(function (data) {
+          .then(function (result) {
+            var data = result[0];
+            var uploadedPhotos = result[1];
+            var uploadedVideos = result[2];
             content = data;
+            content.gallery = content.gallery || { photos: [], videos: [] };
+            content.gallery.photos = mergeUniquePaths(content.gallery.photos || [], uploadedPhotos);
+            content.gallery.videos = mergeUniquePaths(content.gallery.videos || [], uploadedVideos);
             document.getElementById('loginCard').classList.add('hidden');
             document.getElementById('panel').classList.remove('hidden');
             document.getElementById('loginMsg').textContent = '';
