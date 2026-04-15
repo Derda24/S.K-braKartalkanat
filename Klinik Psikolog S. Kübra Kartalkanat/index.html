@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klinik Psikolog S. Kübra Kartalkanat | Arsuz / Hatay</title>
+  <meta name="description" content="Klinik Psikolog S. Kübra Kartalkanat hakkında bilgi. Yetişkin ve ergen bireysel terapisi, psikodinamik yaklaşım. Arsuz, Hatay. Randevu için WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-bg: #fafaf8;
+      --color-text: #1a1a1a;
+      --color-text-soft: #4a4a4a;
+      --color-accent: #2d5a4a;
+      --color-border: #e8e6e1;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      color: var(--color-text);
+      background: var(--color-bg);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.25rem 2rem;
+      background: rgba(250, 250, 248, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s, padding 0.3s;
+    }
+
+    header.scrolled {
+      border-color: var(--color-border);
+    }
+
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--color-text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--color-text-soft);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--color-accent);
+    }
+
+    /* Section nav strip – Dr. Sturm style */
+    .section-nav {
+      position: sticky;
+      top: 4.5rem;
+      z-index: 50;
+      background: var(--color-bg);
+      border-bottom: 1px solid var(--color-border);
+      padding: 0.9rem 2rem;
+      margin: 0 -2rem 0 -2rem;
+    }
+
+    .section-nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem 1.25rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--color-text-soft);
+    }
+
+    .section-nav a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .section-nav a:hover,
+    .section-nav a.active {
+      color: var(--color-accent);
+    }
+
+    .section-nav .sep {
+      color: var(--color-border);
+      user-select: none;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Clinic-themed background animation: soft floating orbs (visible but subtle) */
+    .hero-bg {
+      position: absolute;
+      inset: -20%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: visible;
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.55;
+      will-change: transform;
+      animation: float-orb 18s ease-in-out infinite;
+    }
+
+    .hero-orb:nth-child(1) {
+      width: min(70vw, 420px);
+      height: min(70vw, 420px);
+      background: rgba(45, 90, 74, 0.28);
+      top: 5%;
+      left: -15%;
+      animation-delay: 0s;
+      animation-duration: 22s;
+    }
+
+    .hero-orb:nth-child(2) {
+      width: min(55vw, 360px);
+      height: min(55vw, 360px);
+      background: rgba(140, 125, 110, 0.22);
+      bottom: 10%;
+      right: -10%;
+      animation-delay: -7s;
+      animation-duration: 20s;
+    }
+
+    .hero-orb:nth-child(3) {
+      width: min(45vw, 280px);
+      height: min(45vw, 280px);
+      background: rgba(45, 90, 74, 0.18);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: float-orb-center 25s ease-in-out -14s infinite;
+    }
+
+    @keyframes float-orb {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(5%, -4%) scale(1.06); }
+      66% { transform: translate(-4%, 3%) scale(0.97); }
+    }
+
+    @keyframes float-orb-center {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.1); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 5.5vw, 3.5rem);
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: hero-title-in 1.2s ease-out 0.3s forwards;
+    }
+
+    @keyframes hero-title-in {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-tagline {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--color-text-soft);
+      max-width: 36ch;
+      margin: 0 auto 1.75rem;
+      opacity: 0;
+      animation: hero-title-in 0.9s ease-out 0.7s forwards;
+    }
+
+    .hero-badges {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem 1.5rem;
+      margin-bottom: 2.4rem;
+      opacity: 0;
+      animation: hero-title-in 0.9s ease-out 0.8s forwards;
+    }
+
+    .hero-badge {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-text-soft);
+      padding-bottom: 0.1rem;
+      border-bottom: 1px solid rgba(26, 26, 26, 0.15);
+      white-space: nowrap;
+    }
+
+    .hero-cta {
+      opacity: 0;
+      animation: hero-title-in 0.8s ease-out 1.1s forwards;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.5rem;
+      background: #25D366;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .hero-cta:hover {
+      background: #20bd5a;
+      transform: translateY(-1px);
+    }
+
+    .hero-cta svg {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+
+    /* Section common */
+    section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-text-soft);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-weight: 500;
+      margin-bottom: 2rem;
+      line-height: 1.3;
+    }
+
+    .section-body {
+      font-size: 1.05rem;
+      color: var(--color-text-soft);
+    }
+
+    .section-body p {
+      margin-bottom: 1.25rem;
+    }
+
+    .section-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* About */
+    .about {
+      border-top: 1px solid var(--color-border);
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.1fr);
+      gap: 3rem;
+      align-items: flex-start;
+    }
+
+    .about-meta {
+      font-size: 0.9rem;
+      color: var(--color-text-soft);
+      border-left: 1px solid var(--color-border);
+      padding-left: 1.75rem;
+    }
+
+    .about-meta dl {
+      margin: 0;
+    }
+
+    .about-meta dt {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-text-soft);
+      margin-top: 0.75rem;
+    }
+
+    .about-meta dd {
+      margin: 0.15rem 0 0.75rem;
+      color: var(--color-text);
+    }
+
+    /* Özel sağlık meslek hizmet birimi — yasal çerçeve */
+    .osmb-notice {
+      border-top: 1px solid var(--color-border);
+      padding: 2.5rem 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, rgba(45, 90, 74, 0.06) 0%, transparent 85%);
+    }
+
+    .osmb-notice-inner {
+      border-left: 3px solid var(--color-accent);
+      padding-left: 1.5rem;
+      max-width: 68ch;
+    }
+
+    .osmb-notice h3 {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 500;
+      margin: 0 0 1rem;
+      color: var(--color-text);
+      line-height: 1.35;
+    }
+
+    .osmb-notice p {
+      font-size: 0.98rem;
+      color: var(--color-text-soft);
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    /* Philosophy / quote block */
+    .philosophy {
+      border-top: 1px solid var(--color-border);
+      padding: 5rem 2rem;
+      background: linear-gradient(180deg, rgba(45, 90, 74, 0.03) 0%, transparent 100%);
+    }
+
+    .philosophy-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .philosophy .section-label {
+      margin-bottom: 1rem;
+    }
+
+    .philosophy-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.8vw, 1.75rem);
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--color-text);
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .philosophy-attribution {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+    }
+
+    .philosophy-pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+      text-align: center;
+    }
+
+    .philosophy-pillar {
+      padding: 1.25rem 0.75rem;
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      background: #fff;
+    }
+
+    .philosophy-pillar strong {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .philosophy-pillar span {
+      font-size: 0.9rem;
+      color: var(--color-text-soft);
+    }
+
+    /* Services */
+    .services {
+      border-top: 1px solid var(--color-border);
+    }
+
+    .services-intro {
+      font-size: 1.05rem;
+      color: var(--color-text-soft);
+      margin-bottom: 2rem;
+      max-width: 42ch;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .services-grid li {
+      font-size: 0.95rem;
+      color: var(--color-text-soft);
+      list-style: none;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .services-meta {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--color-border);
+      font-size: 0.95rem;
+      color: var(--color-text-soft);
+    }
+
+    /* Sertifikalar */
+    .certificates {
+      border-top: 1px solid var(--color-border);
+      background: linear-gradient(180deg, rgba(45, 90, 74, 0.03) 0%, transparent 100%);
+    }
+
+    .certificates-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .certificates-list li {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .certificates-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .certificate-title {
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--color-text);
+      line-height: 1.45;
+      margin-bottom: 0.3rem;
+    }
+
+    .certificate-provider {
+      font-size: 0.92rem;
+      color: var(--color-text-soft);
+    }
+
+    /* Where to start – CTA path */
+    .where-to-start {
+      border-top: 1px solid var(--color-border);
+      padding: 5rem 2rem;
+      background: var(--color-bg);
+    }
+
+    .where-to-start-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .where-to-start .section-label {
+      margin-bottom: 0.5rem;
+    }
+
+    .where-to-start h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 500;
+      margin-bottom: 2rem;
+    }
+
+    .start-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .start-step {
+      text-align: center;
+    }
+
+    .start-step-num {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--color-accent);
+      margin-bottom: 0.5rem;
+      line-height: 1;
+    }
+
+    .start-step h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--color-text);
+      margin-bottom: 0.35rem;
+    }
+
+    .start-step p {
+      font-size: 0.9rem;
+      color: var(--color-text-soft);
+      line-height: 1.5;
+    }
+
+    .start-cta-wrap {
+      text-align: center;
+    }
+
+    .start-cta-wrap .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 1rem 2rem;
+      background: #25D366;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .start-cta-wrap .whatsapp-btn:hover {
+      background: #20bd5a;
+      transform: translateY(-2px);
+    }
+
+    .start-cta-wrap .whatsapp-btn svg {
+      width: 1.35rem;
+      height: 1.35rem;
+    }
+
+    /* Contact - WhatsApp only */
+    .contact {
+      border-top: 1px solid var(--color-border);
+      text-align: center;
+      padding: 5rem 2rem 6rem;
+    }
+
+    .contact-box {
+      max-width: 420px;
+      margin: 0 auto 2rem;
+      padding: 2.5rem;
+      background: #fff;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+    }
+
+    .contact-box h3 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-box p {
+      font-size: 0.95rem;
+      color: var(--color-text-soft);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-box .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      width: 100%;
+      padding: 1rem 1.5rem;
+      background: #25D366;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .contact-box .whatsapp-btn:hover {
+      background: #20bd5a;
+      transform: translateY(-2px);
+    }
+
+    .contact-box .whatsapp-btn svg {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+
+    .contact-address {
+      font-size: 0.9rem;
+      color: var(--color-text-soft);
+      margin-top: 1rem;
+      line-height: 1.7;
+    }
+
+    /* Media gallery */
+    .media-gallery {
+      border-top: 1px solid var(--color-border);
+      background: #fff;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .gallery-card {
+      background: #fff;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 3px 16px rgba(0, 0, 0, 0.03);
+    }
+
+    .gallery-card img,
+    .gallery-card video {
+      width: 100%;
+      height: 280px;
+      display: block;
+      object-fit: contain;
+      background: #f3f2ef;
+    }
+
+    /* Floating WhatsApp button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 99;
+      width: 56px;
+      height: 56px;
+      background: #25D366;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(37, 211, 102, 0.45);
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+    }
+
+    .whatsapp-float svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    /* Footer – premium multi-column */
+    footer {
+      border-top: 1px solid var(--color-border);
+      padding: 4rem 2rem 2.5rem;
+      background: #fff;
+    }
+
+    .footer-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem 2rem;
+      text-align: left;
+    }
+
+    .footer-brand {
+      grid-column: 1 / -1;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-brand .logo {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--color-text);
+      text-decoration: none;
+    }
+
+    .footer-col h4 {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--color-text-soft);
+      margin-bottom: 1rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-col a {
+      font-size: 0.9rem;
+      color: var(--color-text-soft);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: var(--color-accent);
+    }
+
+    .footer-bottom {
+      grid-column: 1 / -1;
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--color-border);
+      text-align: center;
+    }
+
+    .footer-bottom p {
+      font-size: 0.8rem;
+      color: var(--color-text-soft);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .section-nav {
+        top: 0;
+        padding: 0.75rem 1rem;
+      }
+
+      .section-nav-inner {
+        font-size: 0.65rem;
+        letter-spacing: 0.2em;
+        gap: 0.4rem 0.75rem;
+      }
+
+      .hero {
+        padding: 6rem 1.5rem 3rem;
+      }
+
+      section {
+        padding: 3.5rem 1.5rem;
+      }
+
+      .about-inner {
+        display: block;
+      }
+
+      .about-meta {
+        border-left: none;
+        border-top: 1px solid var(--color-border);
+        padding-left: 0;
+        padding-top: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      .osmb-notice {
+        padding: 2rem 1.5rem;
+      }
+
+      .osmb-notice-inner {
+        padding-left: 1.15rem;
+      }
+
+      .philosophy,
+      .where-to-start {
+        padding: 3.5rem 1.5rem;
+      }
+
+      .philosophy-pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .start-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-box {
+        padding: 1.75rem;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-card img,
+      .gallery-card video {
+        height: auto;
+        max-height: 72vh;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        text-align: center;
+      }
+
+      .footer-brand {
+        text-align: center;
+      }
+
+      .footer-col {
+        text-align: center;
+      }
+
+      .whatsapp-float {
+        bottom: 1rem;
+        right: 1rem;
+        width: 52px;
+        height: 52px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="header">
+    <div class="header-inner">
+      <a href="#" class="logo">S. Kübra Kartalkanat</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#hakkimda">Hakkımda</a></li>
+          <li><a href="#yaklasim">Yaklaşım</a></li>
+          <li><a href="#uzmanlik">Hizmetler</a></li>
+          <li><a href="#sertifikalar">Sertifikalar</a></li>
+          <li><a href="#iletisim">İletişim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="hero-orb"></span>
+        <span class="hero-orb"></span>
+        <span class="hero-orb"></span>
+      </div>
+      <div class="hero-content">
+        <h1 id="heroTitle">Klinik Psikolog S. Kübra Kartalkanat</h1>
+        <p class="hero-tagline" id="heroTagline">Yetişkin ve ergenlerle bireysel terapi · Psikodinamik ve bütüncül yaklaşım · Arsuz, Hatay</p>
+        <div class="hero-badges">
+          <span class="hero-badge">7+ yıl deneyim</span>
+          <span class="hero-badge">ODTÜ &amp; Bergamo Üniversitesi</span>
+          <span class="hero-badge">Deprem bölgesinde saha çalışması</span>
+        </div>
+        <a href="https://wa.me/905433773036" class="hero-cta" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ile iletişim">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp ile iletişime geçin
+        </a>
+      </div>
+    </section>
+
+    <nav class="section-nav" aria-label="Sayfa bölümleri">
+      <div class="section-nav-inner">
+        <a href="#hakkimda">Hakkımda</a>
+        <span class="sep">—</span>
+        <a href="#yaklasim">Yaklaşım</a>
+        <span class="sep">—</span>
+        <a href="#uzmanlik">Hizmetler</a>
+        <span class="sep">—</span>
+        <a href="#sertifikalar">Sertifikalar</a>
+        <span class="sep">—</span>
+        <a href="#iletisim">İletişim</a>
+      </div>
+    </nav>
+
+    <section id="hakkimda" class="about">
+      <p class="section-label">Hakkımda</p>
+      <h2 class="section-title">Klinik Psikolog S. Kübra Kartalkanat</h2>
+      <div class="about-inner">
+        <div class="section-body" id="aboutParagraphs">
+          <p>Lisans eğitimini Orta Doğu Teknik Üniversitesi Psikoloji bölümünde tamamladı. Bu süreçte psikoloji topluluğu başkanlığı yaparak pek çok etkinlik ve seminere katıldı, eğitimler aldı. Sanat dersinin ders asistanlığını yapmasıyla sanat ve psikoloji alanlarının entegrasyonu üzerine çalışma fırsatı yakaladı.</p>
+          <p>Mezun olduğu aynı sene İtalya'da bulunan Università degli Studi di Bergamo'da burslu olarak yüksek lisansa kabul aldı. Yüksek lisansını Bireyler, Aileler ve Organizasyonlar için Klinik Psikoloji alanında onur derecesiyle tamamladı. Bu süreçte İtalya'da köklü bir kurum olan Cooperativa Ruah'ta göçmenlerle çalışma fırsatı yakaladı ve stajını bu kurumda tamamladı. Multidisipliner ve çok kültürlü çalışma prensipleriyle pek çok bireysel görüşme ve grup terapisi deneyimledi. Lisans döneminden başlayan bağlanma kuramına olan ilgisi yüksek lisansta da devam etti ve bu alanda yüksek lisans tezini tamamladı.</p>
+          <p>Mezun olduktan sonra memleketi Hatay'a dönerek Gözde Cerrahi Tıp Merkezi'nde Klinik Psikolog olarak çalışmaya başladı. Deprem olana kadar bu kurumda çalışmasını sürdürdü. Deprem sonrası bölgedeki gönüllü çalışmalara katıldı; ardından Birleşmiş Milletler destekli Accion Contra el Hambre, SRP ve Together International ortak projesinde proje koordinatörlüğü ve klinik psikolog olarak görev aldı. Proje bitene kadar bölgede depremi yaşamış kişilerle çadırkentte çalıştı. Proje bitiminin ardından İskenderun Özel Palmiye Hastanesi'nde Klinik Psikolog olarak görev yaptı.</p>
+          <p>Şu anda Arsuz bölgesinde bir ilk olan, Sağlık Bakanlığına bağlı Özel Sağlık Meslek Hizmet Birimi'ni açmış olup danışanlarını kendi merkezinde ağırlamaktadır. Eğitimin sonu olmayan bir yolculuk olduğu inancıyla pek çok eğitim ve süpervizyon almış, almaya devam etmektedir. Ağırlıklı olarak psikodinamik terapi ekolünü benimseyip bütüncül bir yaklaşımla ergen ve erişkinlerle bireysel terapiler yapmaktadır.</p>
+        </div>
+        <aside class="about-meta">
+          <dl>
+            <dt>Eğitim</dt>
+            <dd>Orta Doğu Teknik Üniversitesi · Psikoloji</dd>
+            <dd>Università degli Studi di Bergamo · Klinik Psikoloji (yüksek lisans)</dd>
+
+            <dt>Deneyim</dt>
+            <dd>7+ yıl ergen ve yetişkinlerle klinik deneyim</dd>
+
+            <dt>Çalışma alanları</dt>
+            <dd>Psikodinamik ve duygu odaklı bireysel terapi</dd>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <aside class="osmb-notice" aria-labelledby="osmb-notice-heading">
+      <div class="osmb-notice-inner">
+        <h3 id="osmb-notice-heading">Özel sağlık meslek hizmet birimi ve yasal çerçeve</h3>
+        <p>En son çıkan yönetmeliğe göre, terapi yapabilme yetkisi yasalarca sınırlandırılmıştır ve sadece yeterli mesleki yetkinlikte olan klinik psikologlar yasal olarak terapi yapabilirler. Terapi hizmeti sadece özel sağlık meslek hizmet birimlerinde gerçekleştirilebilir. S. Kübra Kartalkanat’ın görev aldığı özel sağlık meslek hizmet birimi, Hatay’ın pek çok ilçesinde bir ilk olan Sağlık Bakanlığı’na bağlı bir kurumdur. Sağlık Bakanlığı’na bağlı olması bu merkezi denetlenebilir ve en önemlisi güvenilir kılar. Bu merkezde çalışan uzmanların yetkinlikleri bakanlık tarafından onaylanmış olup; merkezin fiziki şartları bakanlık şartlarına göre düzenlenmiştir, engelli kullanımına ve danışan ihtiyacına uygundur.</p>
+      </div>
+    </aside>
+
+    <section id="yaklasim" class="philosophy">
+      <div class="philosophy-inner">
+        <p class="section-label">Yaklaşım</p>
+        <blockquote class="philosophy-quote">
+          “Her danışanın kendini güvende hissettiği bir alan yaratmak önceliğimdir. Terapide saldırmak yerine iyileştirmeyi, yargılamak yerine anlamayı hedefliyorum. Siz kendinizi korumaya açık olduğunuzda, ilişki de size karşılık verir.”
+        </blockquote>
+        <p class="philosophy-attribution">Klinik Psikolog S. Kübra Kartalkanat</p>
+        <div class="philosophy-pillars">
+          <div class="philosophy-pillar">
+            <strong>Güvenli alan</strong>
+            <span>Mahremiyet ve güven temelinde görüşme</span>
+          </div>
+          <div class="philosophy-pillar">
+            <strong>Bütüncül yaklaşım</strong>
+            <span>Psikodinamik ve duygu odaklı terapi</span>
+          </div>
+          <div class="philosophy-pillar">
+            <strong>İyileştirme odaklı</strong>
+            <span>Yargılamadan anlama ve geliştirme</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="uzmanlik" class="services">
+      <p class="section-label">Uzmanlık alanları</p>
+      <h2 class="section-title">Hizmetler</h2>
+      <p class="services-intro">Yetişkin terapisi ve ergen terapisi alanlarında uzman. Sunulan başlıca hizmetler:</p>
+      <ul class="services-grid">
+        <li>Bireysel Psikoterapi</li>
+        <li>Yetişkin terapisi</li>
+        <li>Ergenlik sorunları</li>
+        <li>Bireysel Terapi</li>
+        <li>Kaygı Bozuklukları</li>
+        <li>Panik atak</li>
+        <li>Sınav Kaygısı</li>
+        <li>Yas ve Kayıp</li>
+        <li>Cinsel terapi</li>
+        <li>MMPI (Minnesota Çok Yönlü Kişilik Envanteri)</li>
+        <li>Psikodinamik Terapi</li>
+        <li>Duygu Odaklı Terapi</li>
+        <li>Bağlanma Problemleri</li>
+        <li>İlişki problemleri</li>
+        <li>Psikosomatik Sorunlar</li>
+        <li>Ebeveyn danışmanlığı</li>
+      </ul>
+      <p class="services-meta">Diller: Türkçe, İngilizce. KlinikOnline (online) görüşme imkânı mevcuttur.</p>
+    </section>
+
+    <section id="sertifikalar" class="certificates">
+      <p class="section-label">Sertifikalar</p>
+      <h2 class="section-title">Eğitim ve sertifikalar</h2>
+      <ul class="certificates-list">
+        <li>
+          <div class="certificate-title">Psikodinamik Yönelimli Çocuk Ergen Psikoterapisi Eğitimi</div>
+          <div class="certificate-provider">Selçuk Tokaç</div>
+        </li>
+        <li>
+          <div class="certificate-title">Dinamik Yönelimli Cinsel Terapi Eğitimi</div>
+          <div class="certificate-provider">Doğan Şahin</div>
+        </li>
+        <li>
+          <div class="certificate-title">Dinamik Bütüncül Psikoterapi Eğitimi</div>
+          <div class="certificate-provider">Dinamik Terapi Enstitüsü</div>
+        </li>
+        <li>
+          <div class="certificate-title">Somatik Deneyimleme (Travma Salınım Egzersizleri)</div>
+          <div class="certificate-provider">Tatjana Rottenberg</div>
+        </li>
+        <li>
+          <div class="certificate-title">Shantala Masajı (Anne-bebek bağ odaklı masaj uygulaması)</div>
+          <div class="certificate-provider">Marta Cardoso</div>
+        </li>
+        <li>
+          <div class="certificate-title">Yas ve Ölüm Danışmanlığı Eğitimi</div>
+          <div class="certificate-provider">Pınar Cohen</div>
+        </li>
+        <li>
+          <div class="certificate-title">Sanat Terapisi Eğitimi</div>
+          <div class="certificate-provider">Altınbaş Üniversitesi</div>
+        </li>
+        <li>
+          <div class="certificate-title">Psikolojik İlk Yardım</div>
+          <div class="certificate-provider">Kızılay</div>
+        </li>
+        <li>
+          <div class="certificate-title">Çocuklar için Oyun Terapisi</div>
+          <div class="certificate-provider">CPD</div>
+        </li>
+        <li>
+          <div class="certificate-title">Çocuk Klinik Değerlendirme ve Psikoterapi Uygulamaları</div>
+          <div class="certificate-provider">UNICED</div>
+        </li>
+        <li>
+          <div class="certificate-title">Çocuk ve Ergenlerde Çözüm Odaklı Terapi</div>
+          <div class="certificate-provider">Türkiye Sağlık Vakfı</div>
+        </li>
+        <li>
+          <div class="certificate-title">Yas Terapisinde Devam Eden Bağı Yeniden İnşa Etme</div>
+          <div class="certificate-provider">Hale Martin</div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="galeri" class="media-gallery">
+      <p class="section-label">Galeri</p>
+      <h2 class="section-title">Fotoğraf ve videolar</h2>
+      <p class="services-intro">Merkezden fotoğraflar ve bilgilendirici videolar.</p>
+      <div id="photoGrid" class="gallery-grid"></div>
+      <div id="videoGrid" class="gallery-grid"></div>
+    </section>
+
+    <section class="where-to-start">
+      <div class="where-to-start-inner">
+        <p class="section-label">Nereden başlamalı?</p>
+        <h2>Randevu süreci</h2>
+        <div class="start-steps">
+          <div class="start-step">
+            <div class="start-step-num">1</div>
+            <h3>Keşfedin</h3>
+            <p>Hakkımda ve hizmetler sayfalarında çalışma alanlarımı inceleyin.</p>
+          </div>
+          <div class="start-step">
+            <div class="start-step-num">2</div>
+            <h3>Karar verin</h3>
+            <p>Bireysel terapi veya danışmanlık için uygun olduğunu hissettiğinizde iletişime geçin.</p>
+          </div>
+          <div class="start-step">
+            <div class="start-step-num">3</div>
+            <h3>Yazın</h3>
+            <p>WhatsApp üzerinden randevu ve bilgi için mesaj atabilirsiniz.</p>
+          </div>
+        </div>
+        <div class="start-cta-wrap">
+          <a href="https://wa.me/905433773036" class="whatsapp-btn" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp ile iletişime geçin
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="iletisim" class="contact">
+      <p class="section-label">İletişim</p>
+      <h2 class="section-title">Randevu ve bilgi</h2>
+      <div class="contact-box">
+        <h3>WhatsApp ile ulaşın</h3>
+        <p>Randevu almak veya bilgi almak için aşağıdaki butona tıklayarak WhatsApp üzerinden yazabilirsiniz.</p>
+        <a href="https://wa.me/905433773036" class="whatsapp-btn" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Mesaj gönder
+        </a>
+      </div>
+      <p class="contact-address">
+        <strong>Adres</strong><br>
+        Karaağaç Övündük, 200. Sk. no:14, 31285 Arsuz/Hatay
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="logo">Klinik Psikolog S. Kübra Kartalkanat</a>
+      </div>
+      <div class="footer-col">
+        <h4>İletişim</h4>
+        <ul>
+          <li><a href="https://wa.me/905433773036" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=36.5698251%2C36.1269412" target="_blank" rel="noopener noreferrer">Karaağaç Övündük, 200. Sk. no:14, 31285 Arsuz/Hatay</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Bilgi</h4>
+        <ul>
+          <li><a href="#hakkimda">Hakkımda</a></li>
+          <li><a href="#uzmanlik">Hizmetler</a></li>
+          <li><a href="#sertifikalar">Sertifikalar</a></li>
+          <li><a href="#iletisim">Randevu</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <p>© Klinik Psikolog S. Kübra Kartalkanat · Arsuz, Hatay</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/905433773036" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ile yazın">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script>
+    (function() {
+      var header = document.getElementById('header');
+      var contentState = null;
+      function onScroll() {
+        header.classList.toggle('scrolled', window.scrollY > 20);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      // Section nav: set active link by scroll position
+      var sectionNav = document.querySelector('.section-nav');
+      if (sectionNav) {
+        var links = sectionNav.querySelectorAll('a');
+        var sections = [
+          document.getElementById('hakkimda'),
+          document.getElementById('yaklasim'),
+          document.getElementById('uzmanlik'),
+          document.getElementById('sertifikalar'),
+          document.getElementById('iletisim')
+        ];
+        function updateActive() {
+          var y = window.scrollY + 120;
+          var active = 0;
+          sections.forEach(function(s, i) {
+            if (s && s.offsetTop <= y) active = i;
+          });
+          links.forEach(function(l, i) {
+            l.classList.toggle('active', i === active);
+          });
+        }
+        window.addEventListener('scroll', updateActive, { passive: true });
+        updateActive();
+      }
+
+      function escapeHtml(text) {
+        return String(text || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function renderContent(data) {
+        if (!data) return;
+        contentState = data;
+
+        var title = document.getElementById('heroTitle');
+        var tagline = document.getElementById('heroTagline');
+        if (title && data.hero && data.hero.title) title.textContent = data.hero.title;
+        if (tagline && data.hero && data.hero.tagline) tagline.textContent = data.hero.tagline;
+
+        var about = document.getElementById('aboutParagraphs');
+        if (about && data.about && Array.isArray(data.about.paragraphs)) {
+          about.innerHTML = data.about.paragraphs
+            .map(function(p) { return '<p>' + escapeHtml(p) + '</p>'; })
+            .join('');
+        }
+
+        var photoGrid = document.getElementById('photoGrid');
+        if (photoGrid && data.gallery && Array.isArray(data.gallery.photos)) {
+          photoGrid.innerHTML = data.gallery.photos.map(function(src) {
+            var safeSrc = encodeURI(src);
+            return '<article class="gallery-card"><img loading="lazy" src="' + safeSrc + '" alt="Klinik fotoğrafı"></article>';
+          }).join('');
+        }
+
+        var videoGrid = document.getElementById('videoGrid');
+        if (videoGrid && data.gallery && Array.isArray(data.gallery.videos)) {
+          videoGrid.innerHTML = data.gallery.videos.map(function(src) {
+            var safeSrc = encodeURI(src);
+            return '<article class="gallery-card"><video controls playsinline preload="metadata" src="' + safeSrc + '"></video></article>';
+          }).join('');
+        }
+      }
+
+      function loadContent() {
+        fetch('/api/content')
+          .then(function(res) { return res.json(); })
+          .then(renderContent)
+          .catch(function() {});
+      }
+
+      loadContent();
+    })();
+  </script>
+</body>
+</html>
