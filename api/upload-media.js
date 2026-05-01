@@ -10,7 +10,15 @@ try {
 const ADMIN_USER = 'kubra10';
 const ADMIN_PASS = 'Znil.2024';
 const ROOT_DIR = path.join(__dirname, '..');
-const USE_BLOB = Boolean(process.env.BLOB_READ_WRITE_TOKEN && blobSdk);
+
+function getBlobToken() {
+  if (!process || !process.env) return null;
+  if (process.env.BLOB_READ_WRITE_TOKEN) return process.env.BLOB_READ_WRITE_TOKEN;
+  const prefixed = Object.keys(process.env).find((name) =>
+    /_READ_WRITE_TOKEN$/.test(name) && process.env[name]
+  );
+  return prefixed ? process.env[prefixed] : null;
+}
 
 const MIME_TO_EXT = {
   'image/jpeg': '.jpg',
@@ -71,7 +79,7 @@ function parseBody(req) {
 
 async function listMedia(kind) {
   const relDir = kind === 'video' ? 'uploads/videos' : 'uploads/photos';
-  if (USE_BLOB) {
+  if (getBlobToken() && blobSdk) {
     const { list } = blobSdk;
     const listed = await list({ prefix: `${relDir}/`, limit: 1000 });
     return (listed.blobs || []).map((blob) => blob.pathname).sort();
@@ -91,7 +99,7 @@ async function removeMedia(mediaPath, kind) {
     throw new Error('invalid_path');
   }
 
-  if (USE_BLOB) {
+  if (getBlobToken() && blobSdk) {
     const { list, del } = blobSdk;
     const listed = await list({ prefix: mediaPath, limit: 100 });
     const target = (listed.blobs || []).find((b) => b.pathname === mediaPath);
@@ -189,13 +197,15 @@ module.exports = (req, res) => {
       const finalName = `${parsedName.base}-${Date.now()}${finalExt}`;
       const relDir = uploadKind === 'video' ? 'uploads/videos' : 'uploads/photos';
 
-      if (USE_BLOB) {
+      const blobToken = getBlobToken();
+      if (blobToken && blobSdk) {
         const { put } = blobSdk;
         const uploaded = await put(`${relDir}/${finalName}`, fileBuffer, {
           access: 'public',
           contentType: mimeType,
           addRandomSuffix: false,
           allowOverwrite: true,
+          token: blobToken,
         });
         return json(res, 200, { ok: true, path: uploaded.pathname || `${relDir}/${finalName}` });
       }
