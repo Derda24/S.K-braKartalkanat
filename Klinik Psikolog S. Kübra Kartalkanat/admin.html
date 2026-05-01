@@ -47,8 +47,32 @@
         <input id="heroTitle" type="text">
         <label for="heroTagline">Alt metin</label>
         <textarea id="heroTagline"></textarea>
+        <label for="heroBadges">Hero rozetleri (her satır bir rozet)</label>
+        <textarea id="heroBadges"></textarea>
         <label for="aboutText">Hakkımda paragrafları (her satır yeni paragraf)</label>
         <textarea id="aboutText"></textarea>
+      </div>
+
+      <div class="card">
+        <h2>Hizmetler</h2>
+        <label for="servicesIntro">Hizmetler giriş metni</label>
+        <textarea id="servicesIntro"></textarea>
+        <label for="servicesItems">Hizmet listesi (her satır bir madde)</label>
+        <textarea id="servicesItems"></textarea>
+        <label for="servicesMeta">Hizmetler alt bilgi</label>
+        <textarea id="servicesMeta"></textarea>
+      </div>
+
+      <div class="card">
+        <h2>Sertifikalar</h2>
+        <label for="certificatesText">Her satır: Başlık | Kurum/Eğitmen</label>
+        <textarea id="certificatesText"></textarea>
+      </div>
+
+      <div class="card">
+        <h2>İletişim</h2>
+        <label for="contactAddressHtml">Adres HTML (örn: &lt;strong&gt;Adres&lt;/strong&gt;&lt;br&gt;...)</label>
+        <textarea id="contactAddressHtml"></textarea>
       </div>
 
       <div class="card">
@@ -130,8 +154,15 @@
             });
           })
           .then(function (res) {
-            if (!res.ok) throw new Error('upload_failed');
-            return res.json();
+            return res.json().catch(function () {
+              return {};
+            }).then(function (payload) {
+              if (!res.ok) {
+                var backendError = payload && payload.error ? String(payload.error) : 'upload_failed';
+                throw new Error(backendError);
+              }
+              return payload;
+            });
           })
           .then(function (result) {
             if (!result.path) throw new Error('invalid_response');
@@ -145,8 +176,10 @@
             render();
             document.getElementById('uploadMsg').textContent = 'Dosya yüklendi: ' + result.path;
           })
-          .catch(function () {
-            document.getElementById('uploadMsg').textContent = 'Yükleme başarısız. Dosya tipi/boyutu veya giriş bilgilerini kontrol edin.';
+          .catch(function (err) {
+            var code = err && err.message ? err.message : 'upload_failed';
+            document.getElementById('uploadMsg').textContent =
+              'Yükleme başarısız (' + code + '). Dosya tipi/boyutu, giriş bilgileri ve Blob ayarlarını kontrol edin.';
           });
       }
 
@@ -163,9 +196,24 @@
 
       function render() {
         if (!content) return;
+        content.hero = content.hero || {};
+        content.about = content.about || {};
+        content.gallery = content.gallery || { photos: [], videos: [] };
+        content.services = content.services || { intro: '', items: [], meta: '' };
+        content.certificates = Array.isArray(content.certificates) ? content.certificates : [];
+        content.contact = content.contact || { addressHtml: '' };
+
         document.getElementById('heroTitle').value = (content.hero && content.hero.title) || '';
         document.getElementById('heroTagline').value = (content.hero && content.hero.tagline) || '';
+        document.getElementById('heroBadges').value = ((content.hero && content.hero.badges) || []).join('\n');
         document.getElementById('aboutText').value = ((content.about && content.about.paragraphs) || []).join('\n');
+        document.getElementById('servicesIntro').value = (content.services && content.services.intro) || '';
+        document.getElementById('servicesItems').value = ((content.services && content.services.items) || []).join('\n');
+        document.getElementById('servicesMeta').value = (content.services && content.services.meta) || '';
+        document.getElementById('certificatesText').value = (content.certificates || []).map(function (c) {
+          return (c.title || '') + ' | ' + (c.provider || '');
+        }).join('\n');
+        document.getElementById('contactAddressHtml').value = (content.contact && content.contact.addressHtml) || '';
 
         renderList(document.getElementById('photoList'), content.gallery.photos, function (i) {
           content.gallery.photos.splice(i, 1);
@@ -227,9 +275,25 @@
       document.getElementById('saveBtn').addEventListener('click', function () {
         content.hero.title = document.getElementById('heroTitle').value.trim();
         content.hero.tagline = document.getElementById('heroTagline').value.trim();
+        content.hero.badges = document.getElementById('heroBadges').value.split('\n').map(function (b) {
+          return b.trim();
+        }).filter(Boolean);
         content.about.paragraphs = document.getElementById('aboutText').value.split('\n').map(function (p) {
           return p.trim();
         }).filter(Boolean);
+        content.services.intro = document.getElementById('servicesIntro').value.trim();
+        content.services.items = document.getElementById('servicesItems').value.split('\n').map(function (i) {
+          return i.trim();
+        }).filter(Boolean);
+        content.services.meta = document.getElementById('servicesMeta').value.trim();
+        content.certificates = document.getElementById('certificatesText').value.split('\n').map(function (line) {
+          var parts = line.split('|');
+          var title = (parts[0] || '').trim();
+          var provider = (parts[1] || '').trim();
+          if (!title) return null;
+          return { title: title, provider: provider };
+        }).filter(Boolean);
+        content.contact.addressHtml = document.getElementById('contactAddressHtml').value.trim();
 
         fetch('/api/content', {
           method: 'PUT',

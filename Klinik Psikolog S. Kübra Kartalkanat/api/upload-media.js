@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { put } = require('@vercel/blob');
 
 const ADMIN_USER = 'kubra10';
 const ADMIN_PASS = 'Znil.2024';
@@ -40,6 +41,20 @@ function safeBaseName(fileName) {
     .replace(/^-|-$/g, '')
     .toLowerCase();
   return { base: base || 'media', ext };
+}
+
+function getBlobToken() {
+  if (!process || !process.env) return null;
+
+  if (process.env.BLOB_READ_WRITE_TOKEN) {
+    return process.env.BLOB_READ_WRITE_TOKEN;
+  }
+
+  const prefixedTokenName = Object.keys(process.env).find((name) =>
+    /_READ_WRITE_TOKEN$/.test(name) && process.env[name]
+  );
+
+  return prefixedTokenName ? process.env[prefixedTokenName] : null;
 }
 
 module.exports = (req, res) => {
@@ -103,6 +118,24 @@ module.exports = (req, res) => {
       const parsedName = safeBaseName(fileName);
       const finalExt = parsedName.ext && parsedName.ext === mappedExt ? mappedExt : mappedExt;
       const finalName = `${parsedName.base}-${Date.now()}${finalExt}`;
+      const blobToken = getBlobToken();
+
+      if (blobToken) {
+        const blobPath = kind === 'video'
+          ? `videos/${finalName}`
+          : `photos/${finalName}`;
+
+        put(blobPath, fileBuffer, {
+          access: 'public',
+          contentType: mimeType,
+          token: blobToken,
+          addRandomSuffix: false,
+        })
+          .then((blob) => json(res, 200, { ok: true, path: blob.url }))
+          .catch(() => json(res, 500, { ok: false, error: 'blob_upload_failed' }));
+        return;
+      }
+
       const relDir = kind === 'video' ? 'uploads/videos' : 'uploads/photos';
       const absDir = path.join(ROOT_DIR, relDir);
       fs.mkdirSync(absDir, { recursive: true });

@@ -234,6 +234,15 @@
       }
     }
 
+    @keyframes photo-zoom-out {
+      from {
+        transform: scale(1.1);
+      }
+      to {
+        transform: scale(1);
+      }
+    }
+
     .hero-tagline {
       font-size: 1rem;
       font-weight: 400;
@@ -292,6 +301,45 @@
     .hero-cta svg {
       width: 1.25rem;
       height: 1.25rem;
+    }
+
+    /* Top photo slider */
+    .top-photo-slider {
+      margin-top: 5.2rem;
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+      background: #fff;
+      padding: 0.75rem 0;
+    }
+
+    .top-photo-slider-track {
+      display: flex;
+      gap: 0.75rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 0 1rem;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .top-photo-slide {
+      flex: 0 0 min(82vw, 700px);
+      scroll-snap-align: center;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f3f2ef;
+    }
+
+    .top-photo-slide img {
+      width: 100%;
+      height: clamp(240px, 38vw, 420px);
+      display: block;
+      object-fit: contain;
+      object-position: center;
+      background: #f3f2ef;
+      image-rendering: auto;
+      transform-origin: center center;
+      animation: photo-zoom-out 11s ease-out both;
     }
 
     /* Section common */
@@ -708,10 +756,12 @@
     .gallery-card img,
     .gallery-card video {
       width: 100%;
-      height: 280px;
+      height: clamp(240px, 31vw, 320px);
       display: block;
       object-fit: contain;
+      object-position: center;
       background: #f3f2ef;
+      image-rendering: auto;
     }
 
     /* Floating WhatsApp button */
@@ -813,6 +863,32 @@
       color: var(--color-text-soft);
     }
 
+    .admin-entry {
+      grid-column: 1 / -1;
+      text-align: center;
+      margin-top: -1.2rem;
+    }
+
+    .admin-entry a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 1rem;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--color-text-soft);
+      border: 1px solid var(--color-border);
+      border-radius: 999px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .admin-entry a:hover {
+      color: var(--color-accent);
+      border-color: var(--color-accent);
+    }
+
     /* Responsive */
     @media (max-width: 768px) {
       .nav-links {
@@ -832,6 +908,26 @@
 
       .hero {
         padding: 6rem 1.5rem 3rem;
+      }
+
+      .top-photo-slider {
+        margin-top: 4.5rem;
+      }
+
+      .top-photo-slider-track {
+        padding: 0 0.75rem;
+        gap: 0.6rem;
+      }
+
+      .top-photo-slide {
+        flex: 0 0 74vw;
+        max-width: 360px;
+      }
+
+      .top-photo-slide img {
+        height: 42vh;
+        max-height: 360px;
+        object-fit: contain;
       }
 
       section {
@@ -906,6 +1002,13 @@
         height: 52px;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .top-photo-slide img {
+        animation: none;
+        transform: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -925,6 +1028,10 @@
   </header>
 
   <main>
+    <section class="top-photo-slider" aria-label="Fotoğraf galeri slider">
+      <div id="topPhotoSliderTrack" class="top-photo-slider-track"></div>
+    </section>
+
     <section class="hero">
       <div class="hero-bg" aria-hidden="true">
         <span class="hero-orb"></span>
@@ -934,7 +1041,7 @@
       <div class="hero-content">
         <h1 id="heroTitle">Klinik Psikolog S. Kübra Kartalkanat</h1>
         <p class="hero-tagline" id="heroTagline">Yetişkin ve ergenlerle bireysel terapi · Psikodinamik ve bütüncül yaklaşım · Arsuz, Hatay</p>
-        <div class="hero-badges">
+        <div class="hero-badges" id="heroBadges">
           <span class="hero-badge">7+ yıl deneyim</span>
           <span class="hero-badge">ODTÜ &amp; Bergamo Üniversitesi</span>
           <span class="hero-badge">Deprem bölgesinde saha çalışması</span>
@@ -1020,8 +1127,8 @@
     <section id="uzmanlik" class="services">
       <p class="section-label">Uzmanlık alanları</p>
       <h2 class="section-title">Hizmetler</h2>
-      <p class="services-intro">Yetişkin terapisi ve ergen terapisi alanlarında uzman. Sunulan başlıca hizmetler:</p>
-      <ul class="services-grid">
+      <p class="services-intro" id="servicesIntro">Yetişkin terapisi ve ergen terapisi alanlarında uzman. Sunulan başlıca hizmetler:</p>
+      <ul class="services-grid" id="servicesList">
         <li>Bireysel Psikoterapi</li>
         <li>Yetişkin terapisi</li>
         <li>Ergenlik sorunları</li>
@@ -1039,13 +1146,13 @@
         <li>Psikosomatik Sorunlar</li>
         <li>Ebeveyn danışmanlığı</li>
       </ul>
-      <p class="services-meta">Diller: Türkçe, İngilizce. KlinikOnline (online) görüşme imkânı mevcuttur.</p>
+      <p class="services-meta" id="servicesMeta">Diller: Türkçe, İngilizce. KlinikOnline (online) görüşme imkânı mevcuttur.</p>
     </section>
 
     <section id="sertifikalar" class="certificates">
       <p class="section-label">Sertifikalar</p>
       <h2 class="section-title">Eğitim ve sertifikalar</h2>
-      <ul class="certificates-list">
+      <ul class="certificates-list" id="certificatesList">
         <li>
           <div class="certificate-title">Psikodinamik Yönelimli Çocuk Ergen Psikoterapisi Eğitimi</div>
           <div class="certificate-provider">Selçuk Tokaç</div>
@@ -1146,7 +1253,7 @@
           Mesaj gönder
         </a>
       </div>
-      <p class="contact-address">
+      <p class="contact-address" id="contactAddress">
         <strong>Adres</strong><br>
         Karaağaç Övündük, 200. Sk. no:14, 31285 Arsuz/Hatay
       </p>
@@ -1176,6 +1283,9 @@
       </div>
       <div class="footer-bottom">
         <p>© Klinik Psikolog S. Kübra Kartalkanat · Arsuz, Hatay</p>
+      </div>
+      <div class="admin-entry">
+        <a href="/admin.html" aria-label="Klinik Psikolog giriş sayfası">Klinik Psikolog Girişi</a>
       </div>
     </div>
   </footer>
@@ -1236,6 +1346,12 @@
         var tagline = document.getElementById('heroTagline');
         if (title && data.hero && data.hero.title) title.textContent = data.hero.title;
         if (tagline && data.hero && data.hero.tagline) tagline.textContent = data.hero.tagline;
+        var badges = document.getElementById('heroBadges');
+        if (badges && data.hero && Array.isArray(data.hero.badges)) {
+          badges.innerHTML = data.hero.badges
+            .map(function(b) { return '<span class="hero-badge">' + escapeHtml(b) + '</span>'; })
+            .join('');
+        }
 
         var about = document.getElementById('aboutParagraphs');
         if (about && data.about && Array.isArray(data.about.paragraphs)) {
@@ -1244,9 +1360,19 @@
             .join('');
         }
 
+        var photos = data.gallery && Array.isArray(data.gallery.photos) ? data.gallery.photos : [];
+
+        var topPhotoSliderTrack = document.getElementById('topPhotoSliderTrack');
+        if (topPhotoSliderTrack) {
+          topPhotoSliderTrack.innerHTML = photos.map(function(src) {
+            var safeSrc = encodeURI(src);
+            return '<article class="top-photo-slide"><img loading="lazy" src="' + safeSrc + '" alt="Klinik fotoğrafı"></article>';
+          }).join('');
+        }
+
         var photoGrid = document.getElementById('photoGrid');
-        if (photoGrid && data.gallery && Array.isArray(data.gallery.photos)) {
-          photoGrid.innerHTML = data.gallery.photos.map(function(src) {
+        if (photoGrid) {
+          photoGrid.innerHTML = photos.map(function(src) {
             var safeSrc = encodeURI(src);
             return '<article class="gallery-card"><img loading="lazy" src="' + safeSrc + '" alt="Klinik fotoğrafı"></article>';
           }).join('');
@@ -1258,6 +1384,35 @@
             var safeSrc = encodeURI(src);
             return '<article class="gallery-card"><video controls playsinline preload="metadata" src="' + safeSrc + '"></video></article>';
           }).join('');
+        }
+
+        var servicesIntro = document.getElementById('servicesIntro');
+        if (servicesIntro && data.services && data.services.intro) {
+          servicesIntro.textContent = data.services.intro;
+        }
+
+        var servicesList = document.getElementById('servicesList');
+        if (servicesList && data.services && Array.isArray(data.services.items)) {
+          servicesList.innerHTML = data.services.items
+            .map(function(item) { return '<li>' + escapeHtml(item) + '</li>'; })
+            .join('');
+        }
+
+        var servicesMeta = document.getElementById('servicesMeta');
+        if (servicesMeta && data.services && data.services.meta) {
+          servicesMeta.textContent = data.services.meta;
+        }
+
+        var certificatesList = document.getElementById('certificatesList');
+        if (certificatesList && Array.isArray(data.certificates)) {
+          certificatesList.innerHTML = data.certificates.map(function(c) {
+            return '<li><div class="certificate-title">' + escapeHtml(c.title || '') + '</div><div class="certificate-provider">' + escapeHtml(c.provider || '') + '</div></li>';
+          }).join('');
+        }
+
+        var contactAddress = document.getElementById('contactAddress');
+        if (contactAddress && data.contact && data.contact.addressHtml) {
+          contactAddress.innerHTML = data.contact.addressHtml;
         }
       }
 

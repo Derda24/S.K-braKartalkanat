@@ -8,5 +8,8 @@
   },
   "optionalDependencies": {
     "dotenv": "^16.3.1"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.3.3"
   }
 }
