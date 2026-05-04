@@ -11,11 +11,21 @@ const DATA_PATH = path.join(__dirname, '..', 'data', 'content.json');
 const BLOB_CONTENT_PATH = 'content/content.json';
 const ADMIN_USER = 'kubra10';
 const ADMIN_PASS = 'Znil.2024';
-const USE_BLOB = Boolean(process.env.BLOB_READ_WRITE_TOKEN && blobSdk);
+
+function getBlobToken() {
+  if (!process || !process.env) return null;
+  if (process.env.BLOB_READ_WRITE_TOKEN) return process.env.BLOB_READ_WRITE_TOKEN;
+
+  const prefixedTokenName = Object.keys(process.env).find((name) =>
+    /_READ_WRITE_TOKEN$/.test(name) && process.env[name]
+  );
+  return prefixedTokenName ? process.env[prefixedTokenName] : null;
+}
 
 function json(res, status, payload) {
   res.writeHead(status, {
     'Content-Type': 'application/json',
+    'Cache-Control': 'no-store',
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET,POST,PUT,OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization',
@@ -33,9 +43,10 @@ function isAuthorized(req) {
 }
 
 async function readContent() {
-  if (USE_BLOB) {
+  const blobToken = getBlobToken();
+  if (blobSdk && blobToken) {
     const { list } = blobSdk;
-    const listed = await list({ prefix: BLOB_CONTENT_PATH, limit: 100 });
+    const listed = await list({ prefix: BLOB_CONTENT_PATH, limit: 100, token: blobToken });
     const contentBlob = (listed.blobs || []).find((b) => b.pathname === BLOB_CONTENT_PATH);
     if (contentBlob && contentBlob.url) {
       const response = await fetch(contentBlob.url, { cache: 'no-store' });
@@ -51,13 +62,14 @@ async function readContent() {
 }
 
 async function writeContent(data) {
-  if (USE_BLOB) {
+  const blobToken = getBlobToken();
+  if (blobSdk && blobToken) {
     const { put } = blobSdk;
     await put(BLOB_CONTENT_PATH, JSON.stringify(data, null, 2), {
       access: 'public',
       contentType: 'application/json; charset=utf-8',
       addRandomSuffix: false,
-      allowOverwrite: true,
+      token: blobToken,
     });
     return;
   }
