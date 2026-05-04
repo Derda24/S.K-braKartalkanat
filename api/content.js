@@ -69,6 +69,7 @@ async function writeContent(data) {
       access: 'public',
       contentType: 'application/json; charset=utf-8',
       addRandomSuffix: false,
+      allowOverwrite: true,
       token: blobToken,
     });
     return;
@@ -124,8 +125,9 @@ module.exports = async (req, res) => {
       try {
         await writeContent(parsed);
         return json(res, 200, { ok: true });
-      } catch (_) {
-        return json(res, 500, { ok: false, error: 'content_write_failed' });
+      } catch (error) {
+        const message = error && error.message ? String(error.message) : 'unknown';
+        return json(res, 500, { ok: false, error: 'content_write_failed', detail: message });
       }
     });
     return;
