@@ -334,7 +334,7 @@
       width: 100%;
       height: clamp(240px, 38vw, 420px);
       display: block;
-      object-fit: contain;
+      object-fit: cover;
       object-position: center;
       background: #f3f2ef;
       image-rendering: auto;
@@ -758,10 +758,14 @@
       width: 100%;
       height: clamp(240px, 31vw, 320px);
       display: block;
-      object-fit: contain;
+      object-fit: cover;
       object-position: center;
       background: #f3f2ef;
       image-rendering: auto;
+    }
+
+    .gallery-card video {
+      object-fit: contain;
     }
 
     /* Floating WhatsApp button */
@@ -927,7 +931,7 @@
       .top-photo-slide img {
         height: 42vh;
         max-height: 360px;
-        object-fit: contain;
+        object-fit: cover;
       }
 
       section {
