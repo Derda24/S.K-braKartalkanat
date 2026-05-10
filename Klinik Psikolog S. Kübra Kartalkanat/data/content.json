@@ -1,7 +1,12 @@
 {
   "hero": {
     "title": "Klinik Psikolog S. Kübra Kartalkanat",
-    "tagline": "Yetişkin ve ergenlerle bireysel terapi · Psikodinamik ve bütüncül yaklaşım · Arsuz, Hatay"
+    "tagline": "Yetişkin ve ergenlerle bireysel terapi · Psikodinamik ve bütüncül yaklaşım · Arsuz, Hatay",
+    "badges": [
+      "7+ yıl deneyim",
+      "ODTÜ & Bergamo Üniversitesi",
+      "Deprem bölgesinde saha çalışması"
+    ]
   },
   "about": {
     "paragraphs": [
@@ -18,12 +23,52 @@
       "3.jpg.jpeg",
       "4.jpg.jpeg",
       "5.jpg.jpeg",
-      "6.jpg.jpeg"
+      "6.jpg.jpeg",
+      "7.jpg.jpeg"
     ],
     "videos": [
       "videos/videos(1).mp4",
       "videos/videos(2).mp4",
       "videos/videos(3).mp4"
     ]
+  },
+  "services": {
+    "intro": "Yetişkin terapisi ve ergen terapisi alanlarında uzman. Sunulan başlıca hizmetler:",
+    "items": [
+      "Bireysel Psikoterapi",
+      "Yetişkin terapisi",
+      "Ergenlik sorunları",
+      "Bireysel Terapi",
+      "Kaygı Bozuklukları",
+      "Panik atak",
+      "Sınav Kaygısı",
+      "Yas ve Kayıp",
+      "Cinsel terapi",
+      "MMPI (Minnesota Çok Yönlü Kişilik Envanteri)",
+      "Psikodinamik Terapi",
+      "Duygu Odaklı Terapi",
+      "Bağlanma Problemleri",
+      "İlişki problemleri",
+      "Psikosomatik Sorunlar",
+      "Ebeveyn danışmanlığı"
+    ],
+    "meta": "Diller: Türkçe, İngilizce. KlinikOnline (online) görüşme imkânı mevcuttur."
+  },
+  "certificates": [
+    {
+      "title": "Psikodinamik Yönelimli Çocuk Ergen Psikoterapisi Eğitimi",
+      "provider": "Selçuk Tokaç"
+    },
+    {
+      "title": "Dinamik Yönelimli Cinsel Terapi Eğitimi",
+      "provider": "Doğan Şahin"
+    },
+    {
+      "title": "Dinamik Bütüncül Psikoterapi Eğitimi",
+      "provider": "Dinamik Terapi Enstitüsü"
+    }
+  ],
+  "contact": {
+    "addressHtml": "<strong>Adres</strong><br>Karaağaç Övündük, 200. Sk. no:14, 31285 Arsuz/Hatay"
   }
 }

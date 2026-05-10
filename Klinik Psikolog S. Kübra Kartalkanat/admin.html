@@ -16,6 +16,8 @@
     textarea { min-height:100px; resize:vertical; }
     .row { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; }
     button { padding:.7rem 1rem; border:none; border-radius:6px; background:var(--accent); color:#fff; font-weight:600; cursor:pointer; }
+    .btn-secondary { background:#6b7280; }
+    .btn-row { display:flex; gap:.6rem; flex-wrap:wrap; }
     .muted { color:#666; font-size:.9rem; }
     .hidden { display:none; }
     ul { list-style:none; padding:0; margin:0; }
@@ -102,7 +104,10 @@
       </div>
 
       <div class="card">
-        <button id="saveBtn" type="button">Kaydet</button>
+        <div class="btn-row">
+          <button id="saveBtn" type="button">Kaydet</button>
+          <button id="goHomeBtn" type="button" class="btn-secondary">Ana Sayfaya Dön</button>
+        </div>
         <p id="saveMsg" class="muted"></p>
         <p id="uploadMsg" class="muted"></p>
       </div>
@@ -300,16 +305,28 @@
           headers: { 'Content-Type': 'application/json', 'Authorization': auth },
           body: JSON.stringify(content)
         })
-          .then(function (r) {
-            if (!r.ok) throw new Error('save_failed');
-            return r.json();
+          .then(function (res) {
+            return res.json().catch(function () {
+              return {};
+            }).then(function (payload) {
+              if (!res.ok) {
+                var backendError = payload && payload.error ? String(payload.error) : 'save_failed';
+                throw new Error(backendError);
+              }
+              return payload;
+            });
           })
           .then(function () {
             document.getElementById('saveMsg').textContent = 'Kaydedildi.';
-          })
-          .catch(function () {
-            document.getElementById('saveMsg').textContent = 'Kaydetme başarısız. Kullanıcı adı/şifreyi kontrol edin.';
+          }).catch(function (err) {
+            var code = err && err.message ? err.message : 'save_failed';
+            document.getElementById('saveMsg').textContent =
+              'Kaydetme başarısız (' + code + '). Giriş bilgilerini ve sunucu ayarlarını kontrol edin.';
           });
+      });
+
+      document.getElementById('goHomeBtn').addEventListener('click', function () {
+        window.location.href = '/';
       });
     })();
   </script>
