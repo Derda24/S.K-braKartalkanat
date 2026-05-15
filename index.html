@@ -2024,11 +2024,11 @@
           .replace(/'/g, '&#39;');
       }
 
-      function toMediaUrl(src) {
+      function mediaSrc(src) {
         if (!src) return '';
         if (/^https?:\/\//i.test(src)) return src;
         var normalized = String(src).replace(/^\//, '');
-        return normalized.indexOf('uploads/') === 0 ? '/' + normalized : normalized;
+        return normalized.indexOf('uploads/') === 0 ? '/' + normalized : '';
       }
 
       function renderDynamicContent(data) {
@@ -2040,17 +2040,18 @@
         var videoGrid = document.getElementById('videoGrid');
         var galleryEmpty = document.getElementById('galleryEmpty');
 
+        photos = photos.map(mediaSrc).filter(Boolean);
+        videos = videos.map(mediaSrc).filter(Boolean);
+
         if (photoGrid) {
-          photoGrid.innerHTML = photos.map(function(src) {
-            var url = encodeURI(toMediaUrl(src));
-            return '<article class="gallery-card"><img loading="lazy" src="' + url + '" alt="Klinik fotoğrafı"></article>';
+          photoGrid.innerHTML = photos.map(function(url) {
+            return '<article class="gallery-card"><img loading="lazy" src="' + encodeURI(url) + '" alt="Klinik fotoğrafı"></article>';
           }).join('');
         }
 
         if (videoGrid) {
-          videoGrid.innerHTML = videos.map(function(src) {
-            var url = encodeURI(toMediaUrl(src));
-            return '<article class="gallery-card"><video controls playsinline preload="metadata" src="' + url + '"></video></article>';
+          videoGrid.innerHTML = videos.map(function(url) {
+            return '<article class="gallery-card"><video controls playsinline preload="metadata" src="' + encodeURI(url) + '"></video></article>';
           }).join('');
           videoGrid.hidden = videos.length === 0;
         }

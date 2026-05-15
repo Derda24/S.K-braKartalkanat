@@ -81,7 +81,7 @@ async function listMedia(kind) {
   const relDir = kind === 'video' ? 'uploads/videos' : 'uploads/photos';
   if (getBlobToken() && blobSdk) {
     const { list } = blobSdk;
-    const listed = await list({ prefix: `${relDir}/`, limit: 1000 });
+    const listed = await list({ prefix: `${relDir}/`, limit: 1000, token: getBlobToken() });
     return (listed.blobs || []).map((blob) => blob.pathname).sort();
   }
 
@@ -101,7 +101,7 @@ async function removeMedia(mediaPath, kind) {
 
   if (getBlobToken() && blobSdk) {
     const { list, del } = blobSdk;
-    const listed = await list({ prefix: mediaPath, limit: 100 });
+    const listed = await list({ prefix: mediaPath, limit: 100, token: getBlobToken() });
     const target = (listed.blobs || []).find((b) => b.pathname === mediaPath);
     if (!target || !target.url) {
       throw new Error('not_found');
@@ -121,7 +121,7 @@ async function removeMedia(mediaPath, kind) {
   fs.unlinkSync(absPath);
 }
 
-module.exports = (req, res) => {
+function handler(req, res) {
   if (req.method === 'OPTIONS') {
     return json(res, 204, {});
   }
@@ -222,4 +222,7 @@ module.exports = (req, res) => {
       return json(res, 400, { ok: false, error: 'invalid_json' });
     }
   }).catch(() => json(res, 400, { ok: false, error: 'invalid_json' }));
-};
+}
+
+module.exports = handler;
+module.exports.default = handler;
