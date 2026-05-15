@@ -1534,7 +1534,7 @@
 
   <main>
     <div id="ana-gorsel" class="top-slider" aria-roledescription="carousel" aria-label="Klinik görselleri">
-      <div class="top-slider-slides">
+      <div class="top-slider-slides" id="topSliderSlides">
         <div class="top-slide is-active" data-slide="0" role="img" aria-label="Klinik görsel 1" style="background-image: linear-gradient(180deg, rgba(26, 24, 21, 0.22), rgba(26, 24, 21, 0.42)), url('images/slider/slide-01.jpg'); background-position: 50% 28%;"></div>
         <div class="top-slide" data-slide="1" role="img" aria-label="Klinik görsel 2" style="background-image: linear-gradient(180deg, rgba(26, 24, 21, 0.22), rgba(26, 24, 21, 0.42)), url('images/slider/slide-02.jpg'); background-position: 50% 30%;"></div>
         <div class="top-slide" data-slide="2" role="img" aria-label="Klinik görsel 3" style="background-image: linear-gradient(180deg, rgba(26, 24, 21, 0.2), rgba(26, 24, 21, 0.38)), url('images/slider/slide-03.jpg'); background-position: 50% 48%;"></div>
@@ -1551,7 +1551,7 @@
         <div class="top-slide" data-slide="13" role="img" aria-label="Klinik görsel 14" style="background-image: linear-gradient(180deg, rgba(26, 24, 21, 0.2), rgba(26, 24, 21, 0.38)), url('images/slider/slide-18.jpg'); background-position: 50% 30%;"></div>
         <div class="top-slide" data-slide="14" role="img" aria-label="Klinik görsel 15" style="background-image: linear-gradient(180deg, rgba(26, 24, 21, 0.22), rgba(26, 24, 21, 0.42)), url('images/kubra-2.jpg'); background-position: 50% 30%;"></div>
       </div>
-      <div class="top-slider-dots" role="tablist" aria-label="Görsel seçimi">
+      <div class="top-slider-dots" id="topSliderDots" role="tablist" aria-label="Görsel seçimi">
         <button type="button" class="is-active" role="tab" aria-selected="true" aria-label="Görsel 1" data-slide="0"></button>
         <button type="button" role="tab" aria-selected="false" aria-label="Görsel 2" data-slide="1"></button>
         <button type="button" role="tab" aria-selected="false" aria-label="Görsel 3" data-slide="2"></button>
@@ -1921,39 +1921,101 @@
       onScroll();
 
       // Üst görsel slider
-      var slides = document.querySelectorAll('.top-slide');
-      var dotBtns = document.querySelectorAll('.top-slider-dots button');
       var slideIndex = 0;
       var slideTimer = null;
+      var staticSliderUrls = [];
 
-      function setSlide(n) {
-        slideIndex = (n + slides.length) % slides.length;
-        slides.forEach(function(s, i) {
-          s.classList.toggle('is-active', i === slideIndex);
-        });
-        dotBtns.forEach(function(d, i) {
-          d.classList.toggle('is-active', i === slideIndex);
-          d.setAttribute('aria-selected', i === slideIndex ? 'true' : 'false');
-        });
+      function extractSlideImageUrl(slide) {
+        var style = slide.getAttribute('style') || '';
+        var matches = style.match(/url\(['"]?([^'")]+)['"]?\)/g);
+        if (!matches || !matches.length) return null;
+        var last = matches[matches.length - 1];
+        var parsed = last.match(/url\(['"]?([^'")]+)['"]?\)/);
+        return parsed ? parsed[1] : null;
       }
 
-      function scheduleSlider() {
+      (function captureStaticSliderUrls() {
+        var slidesEl = document.getElementById('topSliderSlides');
+        if (!slidesEl) return;
+        staticSliderUrls = Array.prototype.map.call(
+          slidesEl.querySelectorAll('.top-slide'),
+          extractSlideImageUrl
+        ).filter(Boolean);
+      })();
+
+      function initTopSlider() {
+        var slides = document.querySelectorAll('#topSliderSlides .top-slide');
+        var dotBtns = document.querySelectorAll('#topSliderDots button');
+
         if (slideTimer) clearInterval(slideTimer);
-        slideTimer = setInterval(function() {
-          setSlide(slideIndex + 1);
-        }, 7000);
+        slideIndex = 0;
+
+        function setSlide(n) {
+          if (!slides.length) return;
+          slideIndex = (n + slides.length) % slides.length;
+          slides.forEach(function(s, i) {
+            s.classList.toggle('is-active', i === slideIndex);
+          });
+          dotBtns.forEach(function(d, i) {
+            d.classList.toggle('is-active', i === slideIndex);
+            d.setAttribute('aria-selected', i === slideIndex ? 'true' : 'false');
+          });
+        }
+
+        function scheduleSlider() {
+          if (slideTimer) clearInterval(slideTimer);
+          if (!slides.length) return;
+          slideTimer = setInterval(function() {
+            setSlide(slideIndex + 1);
+          }, 7000);
+        }
+
+        if (slides.length) {
+          setSlide(0);
+          scheduleSlider();
+          dotBtns.forEach(function(btn, i) {
+            btn.addEventListener('click', function() {
+              setSlide(i);
+              scheduleSlider();
+            });
+          });
+        }
       }
 
-      if (slides.length) {
-        setSlide(0);
-        scheduleSlider();
-        dotBtns.forEach(function(btn, i) {
-          btn.addEventListener('click', function() {
-            setSlide(i);
-            scheduleSlider();
-          });
+      function mergeSliderUrls(dynamicUrls, staticUrls) {
+        var seen = new Set();
+        var merged = [];
+        dynamicUrls.concat(staticUrls).forEach(function(url) {
+          if (!url || seen.has(url)) return;
+          seen.add(url);
+          merged.push(url);
         });
+        return merged;
       }
+
+      function buildTopSlider(photoUrls) {
+        var slidesEl = document.getElementById('topSliderSlides');
+        var dotsEl = document.getElementById('topSliderDots');
+        if (!slidesEl || !dotsEl) return;
+
+        var urls = mergeSliderUrls(photoUrls || [], staticSliderUrls);
+        if (!urls.length) return;
+
+        var gradient = 'linear-gradient(180deg, rgba(26, 24, 21, 0.22), rgba(26, 24, 21, 0.42))';
+
+        slidesEl.innerHTML = urls.map(function(url, i) {
+          var safeUrl = String(url).replace(/'/g, '%27');
+          return '<div class="top-slide' + (i === 0 ? ' is-active' : '') + '" data-slide="' + i + '" role="img" aria-label="Klinik görsel ' + (i + 1) + '" style="background-image: ' + gradient + ', url(\'' + safeUrl + '\'); background-position: 50% center; background-size: cover;"></div>';
+        }).join('');
+
+        dotsEl.innerHTML = urls.map(function(_, i) {
+          return '<button type="button"' + (i === 0 ? ' class="is-active"' : '') + ' role="tab" aria-selected="' + (i === 0 ? 'true' : 'false') + '" aria-label="Görsel ' + (i + 1) + '" data-slide="' + i + '"></button>';
+        }).join('');
+
+        initTopSlider();
+      }
+
+      initTopSlider();
 
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.querySelectorAll('.hero-video-frame video').forEach(function(v) {
@@ -2060,6 +2122,8 @@
           var hasMedia = photos.length > 0 || videos.length > 0;
           galleryEmpty.hidden = hasMedia;
         }
+
+        buildTopSlider(photos);
       }
 
       fetch('/api/content')
