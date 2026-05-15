@@ -1153,6 +1153,52 @@
       margin-right: auto;
     }
 
+    .media-gallery {
+      border-top: 1px solid var(--color-border);
+      padding: 4rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .gallery-grid + .gallery-grid {
+      margin-top: 2rem;
+    }
+
+    .gallery-card {
+      background: var(--color-bg-card, #f6f1e9);
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 3px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .gallery-card img,
+    .gallery-card video {
+      width: 100%;
+      height: clamp(220px, 31vw, 300px);
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      background: #ebe6de;
+    }
+
+    .gallery-card video {
+      object-fit: contain;
+    }
+
+    .gallery-empty {
+      font-size: 0.95rem;
+      color: var(--color-text-soft);
+      margin-top: 1rem;
+    }
+
     /* İletişim: saatler + harita */
     .contact-hours-map {
       max-width: 720px;
@@ -1461,7 +1507,8 @@
       <nav aria-label="Ana menü">
         <ul class="nav-links">
           <li><a href="#hakkimda">Hakkımda</a></li>
-          <li><a href="#ana-gorsel">Galeri</a></li>
+          <li><a href="#ana-gorsel">Slider</a></li>
+          <li><a href="#galeri">Galeri</a></li>
           <li><a href="#yaklasim">Yaklaşım</a></li>
           <li><a href="#uzmanlik">Hizmetler</a></li>
           <li><a href="#sertifikalar">Sertifikalar</a></li>
@@ -1473,7 +1520,8 @@
         <div class="nav-mobile-panel">
           <ul>
             <li><a href="#hakkimda">Hakkımda</a></li>
-            <li><a href="#ana-gorsel">Galeri</a></li>
+            <li><a href="#ana-gorsel">Slider</a></li>
+            <li><a href="#galeri">Galeri</a></li>
             <li><a href="#yaklasim">Yaklaşım</a></li>
             <li><a href="#uzmanlik">Hizmetler</a></li>
             <li><a href="#sertifikalar">Sertifikalar</a></li>
@@ -1576,7 +1624,9 @@
       <div class="section-nav-inner">
         <a href="#hakkimda">Hakkımda</a>
         <span class="sep">—</span>
-        <a href="#ana-gorsel">Galeri</a>
+        <a href="#ana-gorsel">Slider</a>
+        <span class="sep">—</span>
+        <a href="#galeri">Galeri</a>
         <span class="sep">—</span>
         <a href="#yaklasim">Yaklaşım</a>
         <span class="sep">—</span>
@@ -1624,6 +1674,15 @@
     <div class="galeri-note">
       <p>Üstteki tam ekran görseller, bireysel terapi ve deprem bölgesindeki saha çalışmasına ilişkin seçilmiş kurumsal fotoğraflardır.</p>
     </div>
+
+    <section id="galeri" class="media-gallery" aria-labelledby="galeri-title">
+      <p class="section-label">Galeri</p>
+      <h2 id="galeri-title" class="section-title">Fotoğraf ve videolar</h2>
+      <p class="services-intro">Merkezden fotoğraflar ve bilgilendirici videolar.</p>
+      <div id="photoGrid" class="gallery-grid" aria-live="polite"></div>
+      <div id="videoGrid" class="gallery-grid" aria-live="polite"></div>
+      <p id="galleryEmpty" class="gallery-empty" hidden>Henüz galeri içeriği eklenmemiş.</p>
+    </section>
 
     <section id="yaklasim" class="philosophy">
       <div class="philosophy-inner">
@@ -1816,7 +1875,8 @@
         <h4>Bilgi</h4>
         <ul>
           <li><a href="#hakkimda">Hakkımda</a></li>
-          <li><a href="#ana-gorsel">Galeri</a></li>
+          <li><a href="#ana-gorsel">Slider</a></li>
+          <li><a href="#galeri">Galeri</a></li>
           <li><a href="#uzmanlik">Hizmetler</a></li>
           <li><a href="#sertifikalar">Sertifikalar</a></li>
           <li><a href="#iletisim">Randevu</a></li>
@@ -1954,6 +2014,57 @@
         window.addEventListener('scroll', updateActive, { passive: true });
         updateActive();
       }
+
+      function escapeHtml(text) {
+        return String(text || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function toMediaUrl(src) {
+        if (!src) return '';
+        if (/^https?:\/\//i.test(src)) return src;
+        var normalized = String(src).replace(/^\//, '');
+        return normalized.indexOf('uploads/') === 0 ? '/' + normalized : normalized;
+      }
+
+      function renderDynamicContent(data) {
+        if (!data) return;
+
+        var photos = data.gallery && Array.isArray(data.gallery.photos) ? data.gallery.photos : [];
+        var videos = data.gallery && Array.isArray(data.gallery.videos) ? data.gallery.videos : [];
+        var photoGrid = document.getElementById('photoGrid');
+        var videoGrid = document.getElementById('videoGrid');
+        var galleryEmpty = document.getElementById('galleryEmpty');
+
+        if (photoGrid) {
+          photoGrid.innerHTML = photos.map(function(src) {
+            var url = encodeURI(toMediaUrl(src));
+            return '<article class="gallery-card"><img loading="lazy" src="' + url + '" alt="Klinik fotoğrafı"></article>';
+          }).join('');
+        }
+
+        if (videoGrid) {
+          videoGrid.innerHTML = videos.map(function(src) {
+            var url = encodeURI(toMediaUrl(src));
+            return '<article class="gallery-card"><video controls playsinline preload="metadata" src="' + url + '"></video></article>';
+          }).join('');
+          videoGrid.hidden = videos.length === 0;
+        }
+
+        if (galleryEmpty) {
+          var hasMedia = photos.length > 0 || videos.length > 0;
+          galleryEmpty.hidden = hasMedia;
+        }
+      }
+
+      fetch('/api/content')
+        .then(function(res) { return res.json(); })
+        .then(renderDynamicContent)
+        .catch(function() {});
 
       var mobileNav = document.querySelector('.nav-mobile');
       if (mobileNav) {

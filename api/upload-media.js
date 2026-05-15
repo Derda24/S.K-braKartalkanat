@@ -207,7 +207,8 @@ module.exports = (req, res) => {
           allowOverwrite: true,
           token: blobToken,
         });
-        return json(res, 200, { ok: true, path: uploaded.pathname || `${relDir}/${finalName}` });
+        const publicPath = uploaded.pathname || `${relDir}/${finalName}`;
+        return json(res, 200, { ok: true, path: publicPath, url: uploaded.url || null });
       }
 
       const absDir = path.join(ROOT_DIR, relDir);

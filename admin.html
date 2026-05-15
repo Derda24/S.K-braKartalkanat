@@ -187,15 +187,16 @@
           })
           .then(function (result) {
             if (!result.path) throw new Error('invalid_response');
+            var mediaRef = result.url || result.path;
             if (kind === 'photo') {
-              content.gallery.photos.push(result.path);
+              content.gallery.photos.push(mediaRef);
               document.getElementById('photoFile').value = '';
             } else {
-              content.gallery.videos.push(result.path);
+              content.gallery.videos.push(mediaRef);
               document.getElementById('videoFile').value = '';
             }
             render();
-            document.getElementById('uploadMsg').textContent = 'Dosya yüklendi: ' + result.path;
+            document.getElementById('uploadMsg').textContent = 'Dosya yüklendi: ' + mediaRef;
           })
           .catch(function (err) {
             document.getElementById('uploadMsg').textContent = 'Yükleme başarısız: ' + (err.message || 'upload_failed');

@@ -42,7 +42,55 @@ function isAuthorized(req) {
   return user === ADMIN_USER && pass === ADMIN_PASS;
 }
 
+function mediaPathCandidates(src) {
+  const normalized = String(src || '').replace(/^\//, '');
+  if (!normalized) return [];
+
+  const candidates = [normalized];
+  if (!normalized.startsWith('uploads/')) {
+    candidates.push(`uploads/photos/${normalized}`);
+    candidates.push(`uploads/${normalized}`);
+  }
+  if (normalized.startsWith('uploads/') && !normalized.startsWith('uploads/photos/') && !normalized.startsWith('uploads/videos/')) {
+    candidates.push(normalized.replace(/^uploads\//, 'uploads/photos/'));
+  }
+
+  return [...new Set(candidates)];
+}
+
+async function resolveMediaUrl(src) {
+  if (!src || typeof src !== 'string') return src;
+  if (/^https?:\/\//i.test(src)) return src;
+
+  const blobToken = getBlobToken();
+  if (blobSdk && blobToken) {
+    const { list } = blobSdk;
+    const candidates = mediaPathCandidates(src);
+
+    for (const pathname of candidates) {
+      const listed = await list({ prefix: pathname, limit: 20, token: blobToken });
+      const blob = (listed.blobs || []).find((b) => b.pathname === pathname);
+      if (blob && blob.url) return blob.url;
+    }
+  }
+
+  const normalized = String(src).replace(/^\//, '');
+  return normalized.startsWith('uploads/') ? `/${normalized}` : normalized;
+}
+
+async function enrichGalleryUrls(content) {
+  if (!content || !content.gallery) return content;
+
+  const photos = Array.isArray(content.gallery.photos) ? content.gallery.photos : [];
+  const videos = Array.isArray(content.gallery.videos) ? content.gallery.videos : [];
+
+  content.gallery.photos = await Promise.all(photos.map(resolveMediaUrl));
+  content.gallery.videos = await Promise.all(videos.map(resolveMediaUrl));
+  return content;
+}
+
 async function readContent() {
+  let content = null;
   const blobToken = getBlobToken();
   if (blobSdk && blobToken) {
     const { list } = blobSdk;
@@ -53,12 +101,16 @@ async function readContent() {
       if (!response.ok) {
         throw new Error('blob_read_failed');
       }
-      return await response.json();
+      content = await response.json();
     }
   }
 
-  const raw = fs.readFileSync(DATA_PATH, 'utf8');
-  return JSON.parse(raw);
+  if (!content) {
+    const raw = fs.readFileSync(DATA_PATH, 'utf8');
+    content = JSON.parse(raw);
+  }
+
+  return enrichGalleryUrls(content);
 }
 
 async function writeContent(data) {
