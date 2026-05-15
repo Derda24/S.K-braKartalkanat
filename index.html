@@ -1579,9 +1579,9 @@
       <div class="hero-stage">
         <div class="hero-content">
           <p class="hero-kicker">Klinik psikoloji</p>
-          <h1>Klinik Psikolog S. Kübra Kartalkanat</h1>
-          <p class="hero-tagline">Yetişkin ve ergenlerle bireysel terapi · Psikodinamik yönelimli bütüncül psikoterapi · Arsuz, Hatay</p>
-          <div class="hero-badges">
+          <h1 id="heroTitle">Klinik Psikolog S. Kübra Kartalkanat</h1>
+          <p class="hero-tagline" id="heroTagline">Yetişkin ve ergenlerle bireysel terapi · Psikodinamik yönelimli bütüncül psikoterapi · Arsuz, Hatay</p>
+          <div class="hero-badges" id="heroBadges">
             <span class="hero-badge">7+ yıl deneyim</span>
             <span class="hero-badge">ODTÜ &amp; Bergamo Üniversitesi</span>
             <span class="hero-badge">Deprem bölgesinde saha çalışması</span>
@@ -1640,9 +1640,9 @@
 
     <section id="hakkimda" class="about">
       <p class="section-label">Hakkımda</p>
-      <h2 class="section-title">Klinik Psikolog S. Kübra Kartalkanat</h2>
+      <h2 class="section-title" id="aboutSectionTitle">Klinik Psikolog S. Kübra Kartalkanat</h2>
       <div class="about-inner">
-        <div class="section-body">
+        <div class="section-body" id="aboutParagraphs">
           <p>Lisans eğitimini Orta Doğu Teknik Üniversitesi Psikoloji bölümünde tamamladı. Bu süreçte psikoloji topluluğu başkanlığı yaparak pek çok etkinlik ve seminere katıldı, eğitimler aldı. Sanat dersinin ders asistanlığını yapmasıyla sanat ve psikoloji alanlarının entegrasyonu üzerine çalışma fırsatı yakaladı.</p>
           <p>Mezun olduğu aynı sene İtalya'da bulunan Università degli Studi di Bergamo'da burslu olarak yüksek lisansa kabul aldı. Yüksek lisansını Bireyler, Aileler ve Organizasyonlar için Klinik Psikoloji alanında onur derecesiyle tamamladı. Bu süreçte İtalya'da köklü bir kurum olan Cooperativa Ruah'ta göçmenlerle çalışma fırsatı yakaladı ve stajını bu kurumda tamamladı. Multidisipliner ve çok kültürlü çalışma prensipleriyle pek çok bireysel görüşme ve grup terapisi deneyimledi. Lisans döneminden başlayan bağlanma kuramına olan ilgisi yüksek lisansta da devam etti ve bu alanda yüksek lisans tezini tamamladı.</p>
           <p>Mezun olduktan sonra memleketi Hatay'a dönerek Gözde Cerrahi Tıp Merkezi'nde Klinik Psikolog olarak çalışmaya başladı. Deprem olana kadar bu kurumda çalışmasını sürdürdü. Deprem sonrası bölgedeki gönüllü çalışmalara katıldı; ardından Birleşmiş Milletler destekli Accion Contra el Hambre, SRP ve Together International ortak projesinde proje koordinatörlüğü ve klinik psikolog olarak görev aldı. Proje bitene kadar bölgede depremi yaşamış kişilerle çadırkentte çalıştı. Proje bitiminin ardından İskenderun Özel Palmiye Hastanesi'nde Klinik Psikolog olarak görev yaptı.</p>
@@ -1697,8 +1697,8 @@
     <section id="uzmanlik" class="services">
       <p class="section-label">Uzmanlık alanları</p>
       <h2 class="section-title">Hizmetler</h2>
-      <p class="services-intro">Yetişkin terapisi ve ergen terapisi alanlarında uzman. Sunulan başlıca hizmetler:</p>
-      <ul class="services-grid">
+      <p class="services-intro" id="servicesIntro">Yetişkin terapisi ve ergen terapisi alanlarında uzman. Sunulan başlıca hizmetler:</p>
+      <ul class="services-grid" id="servicesList">
         <li>Bireysel Psikoterapi</li>
         <li>Yetişkin terapisi</li>
         <li>Ergenlik sorunları</li>
@@ -1716,13 +1716,13 @@
         <li>Psikosomatik Sorunlar</li>
         <li>Ebeveyn danışmanlığı</li>
       </ul>
-      <p class="services-meta">Diller: Türkçe, İngilizce. KlinikOnline (online) görüşme imkânı mevcuttur.</p>
+      <p class="services-meta" id="servicesMeta">Diller: Türkçe, İngilizce. KlinikOnline (online) görüşme imkânı mevcuttur.</p>
     </section>
 
     <section id="sertifikalar" class="certificates">
       <p class="section-label">Sertifikalar</p>
       <h2 class="section-title">Eğitim ve sertifikalar</h2>
-      <ul class="certificates-list">
+      <ul class="certificates-list" id="certificatesList">
         <li>
           <div class="certificate-title">Psikodinamik Yönelimli Çocuk Ergen Psikoterapisi Eğitimi</div>
           <div class="certificate-provider">Selçuk Tokaç</div>
@@ -1837,7 +1837,7 @@
           <a href="https://earth.google.com/web/search/36.5698251%2C36.1269412" target="_blank" rel="noopener noreferrer">Google Earth’te görüntüle</a>
         </p>
       </div>
-      <p class="contact-address">
+      <p class="contact-address" id="contactAddress">
         <strong>Adres</strong><br>
         Karaağaç Övündük, 200. Sk. no:14, 31285 Arsuz/Hatay
       </p>
@@ -2095,6 +2095,57 @@
 
       function renderDynamicContent(data) {
         if (!data) return;
+
+        if (data.hero) {
+          var heroTitle = document.getElementById('heroTitle');
+          var heroTagline = document.getElementById('heroTagline');
+          var heroBadges = document.getElementById('heroBadges');
+          var aboutSectionTitle = document.getElementById('aboutSectionTitle');
+          if (heroTitle && data.hero.title) heroTitle.textContent = data.hero.title;
+          if (aboutSectionTitle && data.hero.title) aboutSectionTitle.textContent = data.hero.title;
+          if (heroTagline && data.hero.tagline) heroTagline.textContent = data.hero.tagline;
+          if (heroBadges && Array.isArray(data.hero.badges)) {
+            heroBadges.innerHTML = data.hero.badges
+              .map(function(b) { return '<span class="hero-badge">' + escapeHtml(b) + '</span>'; })
+              .join('');
+          }
+        }
+
+        if (data.about && Array.isArray(data.about.paragraphs)) {
+          var aboutParagraphs = document.getElementById('aboutParagraphs');
+          if (aboutParagraphs) {
+            aboutParagraphs.innerHTML = data.about.paragraphs
+              .map(function(p) { return '<p>' + escapeHtml(p) + '</p>'; })
+              .join('');
+          }
+        }
+
+        if (data.services) {
+          var servicesIntro = document.getElementById('servicesIntro');
+          var servicesList = document.getElementById('servicesList');
+          var servicesMeta = document.getElementById('servicesMeta');
+          if (servicesIntro && data.services.intro) servicesIntro.textContent = data.services.intro;
+          if (servicesList && Array.isArray(data.services.items)) {
+            servicesList.innerHTML = data.services.items
+              .map(function(item) { return '<li>' + escapeHtml(item) + '</li>'; })
+              .join('');
+          }
+          if (servicesMeta && data.services.meta) servicesMeta.textContent = data.services.meta;
+        }
+
+        if (Array.isArray(data.certificates)) {
+          var certificatesList = document.getElementById('certificatesList');
+          if (certificatesList) {
+            certificatesList.innerHTML = data.certificates.map(function(c) {
+              return '<li><div class="certificate-title">' + escapeHtml(c.title || '') + '</div><div class="certificate-provider">' + escapeHtml(c.provider || '') + '</div></li>';
+            }).join('');
+          }
+        }
+
+        if (data.contact && data.contact.addressHtml) {
+          var contactAddress = document.getElementById('contactAddress');
+          if (contactAddress) contactAddress.innerHTML = data.contact.addressHtml;
+        }
 
         var photos = data.gallery && Array.isArray(data.gallery.photos) ? data.gallery.photos : [];
         var videos = data.gallery && Array.isArray(data.gallery.videos) ? data.gallery.videos : [];
