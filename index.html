@@ -5,6 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Klinik Psikolog S. Kübra Kartalkanat | Arsuz / Hatay</title>
   <meta name="description" content="Klinik Psikolog S. Kübra Kartalkanat hakkında bilgi. Yetişkin ve ergen bireysel terapisi, psikodinamik yaklaşım. Arsuz, Hatay. Randevu için WhatsApp.">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+    try {
+      if (localStorage.getItem('skk_cookie_consent_v1') === 'accepted') {
+        gtag('consent', 'update', {
+          ad_storage: 'granted',
+          ad_user_data: 'granted',
+          ad_personalization: 'granted',
+          analytics_storage: 'granted'
+        });
+      }
+    } catch (error) {}
+    gtag('js', new Date());
+    gtag('config', 'AW-18586125692');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18586125692"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -2025,6 +2048,15 @@
       }
       function closeCookieBanner(value) {
         localStorage.setItem(COOKIE_KEY, value);
+        if (window.gtag) {
+          var consentValue = value === 'accepted' ? 'granted' : 'denied';
+          gtag('consent', 'update', {
+            ad_storage: consentValue,
+            ad_user_data: consentValue,
+            ad_personalization: consentValue,
+            analytics_storage: consentValue
+          });
+        }
         if (banner) {
           banner.classList.remove('is-visible');
           banner.setAttribute('hidden', '');
@@ -2035,6 +2067,14 @@
       var rejectBtn = document.getElementById('cookie-reject');
       if (acceptBtn) acceptBtn.addEventListener('click', function() { closeCookieBanner('accepted'); });
       if (rejectBtn) rejectBtn.addEventListener('click', function() { closeCookieBanner('rejected'); });
+
+      document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function(link) {
+        link.addEventListener('click', function() {
+          gtag('event', 'conversion', {
+            send_to: 'AW-18586125692/B9kMCJ_zqb4dEPyKx55F'
+          });
+        });
+      });
 
       // Section nav: scroll — Hakkımda öncesi alan (slider + hero) = Galeri (2. link)
       var sectionNav = document.querySelector('.section-nav');
